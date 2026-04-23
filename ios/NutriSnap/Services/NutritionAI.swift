@@ -73,7 +73,7 @@ nonisolated struct NutritionAI: Sendable {
         } else {
             userContent.append(["type": "text", "text": "Analyze this meal."])
         }
-        if let image = image, let data = image.jpegData(compressionQuality: 0.6) {
+        if let image = image, let data = Self.downscaledJPEG(image, maxDimension: 1024, quality: 0.55) {
             let b64 = data.base64EncodedString()
             userContent.append(["type": "image", "image": "data:image/jpeg;base64,\(b64)"])
         }
@@ -135,6 +135,21 @@ nonisolated struct NutritionAI: Sendable {
         } catch {
             return nil
         }
+    }
+
+    private static func downscaledJPEG(_ image: UIImage, maxDimension: CGFloat, quality: CGFloat) -> Data? {
+        let size = image.size
+        let longest = max(size.width, size.height)
+        let scale = longest > maxDimension ? maxDimension / longest : 1.0
+        let newSize = CGSize(width: size.width * scale, height: size.height * scale)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: newSize, format: format)
+        let resized = renderer.image { _ in
+            image.draw(in: CGRect(origin: .zero, size: newSize))
+        }
+        return resized.jpegData(compressionQuality: quality)
     }
 
     private func extractJSON(from text: String) -> String {
