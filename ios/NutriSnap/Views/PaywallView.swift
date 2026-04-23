@@ -1,0 +1,408 @@
+import SwiftUI
+import RevenueCat
+
+struct PaywallView: View {
+    @Environment(\.dismiss) private var dismiss
+    var store: StoreViewModel
+    var triggeredByLimit: Bool = false
+
+    @State private var selected: PlanOption?
+    @State private var appeared = false
+
+    private var ink: Color { Theme.ink }
+    private var inkSoft: Color { Theme.inkSoft }
+    private var bg: Color { Theme.cream }
+
+    var body: some View {
+        ZStack {
+            bg.ignoresSafeArea()
+
+            ScrollView {
+                VStack(spacing: 0) {
+                    hero
+                        .padding(.top, 10)
+                    valueProps
+                        .padding(.horizontal, 22)
+                        .padding(.top, 18)
+                    plans
+                        .padding(.horizontal, 22)
+                        .padding(.top, 20)
+                    legalInfoSection
+                        .padding(.horizontal, 22)
+                        .padding(.top, 20)
+                    Color.clear.frame(height: 220)
+                }
+            }
+            .scrollIndicators(.hidden)
+
+            VStack(spacing: 0) {
+                Spacer()
+                bottomBar
+            }
+            .ignoresSafeArea(.container, edges: .bottom)
+        }
+        .overlay(alignment: .topTrailing) {
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(AppFont.body(14, weight: .bold))
+                    .foregroundStyle(ink)
+                    .frame(width: 36, height: 36)
+                    .background(Theme.card, in: .circle)
+                    .overlay(Circle().stroke(Theme.hairline, lineWidth: 1))
+            }
+            .padding(.top, 14)
+            .padding(.trailing, 18)
+        }
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.4)) { appeared = true }
+            selectDefaultIfNeeded()
+        }
+        .onChange(of: store.plans) { _, _ in
+            selectDefaultIfNeeded()
+        }
+        .onChange(of: store.isPremium) { _, newValue in
+            if newValue { dismiss() }
+        }
+        .alert("Something went wrong", isPresented: .init(
+            get: { store.error != nil },
+            set: { if !$0 { store.error = nil } })
+        ) {
+            Button("OK") { store.error = nil }
+        } message: {
+            Text(store.error ?? "")
+        }
+    }
+
+    private var hero: some View {
+        VStack(spacing: 18) {
+            ZStack {
+                ForEach(0..<3, id: \.self) { i in
+                    Circle()
+                        .stroke(Color.white.opacity(0.08 - Double(i) * 0.02), lineWidth: 1.5)
+                        .frame(width: 140 + CGFloat(i * 44), height: 140 + CGFloat(i * 44))
+                        .scaleEffect(appeared ? 1 : 0.6)
+                        .animation(.spring(response: 1.0, dampingFraction: 0.7).delay(Double(i) * 0.08), value: appeared)
+                }
+                AppLogoMark(size: 116)
+                    .symbolEffect(.pulse, options: .repeating)
+            }
+            .frame(height: 200)
+
+            VStack(spacing: 8) {
+                Text(triggeredByLimit ? "You've used your\n3 free scans" : "Unlock Unlimited\nAI Scans")
+                    .font(AppFont.heading(32, weight: .bold))
+                    .foregroundStyle(ink)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(-2)
+                Text(triggeredByLimit
+                     ? "Upgrade to keep scanning meals without limits."
+                     : "Go beyond 3 free scans and track every meal you want.")
+                    .font(AppFont.body(15))
+                    .foregroundStyle(inkSoft)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 30)
+            }
+        }
+    }
+
+    private var valueProps: some View {
+        VStack(spacing: 10) {
+            prop(icon: "infinity", title: "Unlimited AI scans", subtitle: "Snap or describe as many meals as you like.")
+            prop(icon: "camera.fill", title: "No daily scan limits", subtitle: "Free plan stops at 3 scans — Premium never does.")
+            prop(icon: "sparkles", title: "Scan with confidence", subtitle: "Track every meal without running out of scans.")
+            prop(icon: "heart.fill", title: "Support the app", subtitle: "Your subscription keeps NutriSnap growing.")
+        }
+    }
+
+    private func prop(icon: String, title: String, subtitle: String) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            ZStack {
+                Circle().fill(Theme.premiumGold.opacity(0.15))
+                Image(systemName: icon)
+                    .font(AppFont.body(16, weight: .bold))
+                    .foregroundStyle(Theme.premiumGold)
+            }
+            .frame(width: 42, height: 42)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(AppFont.body(16, weight: .semibold))
+                    .foregroundStyle(ink)
+                Text(subtitle)
+                    .font(AppFont.body(13))
+                    .foregroundStyle(inkSoft)
+            }
+            Spacer()
+        }
+    }
+
+    private var plans: some View {
+        VStack(spacing: 10) {
+            if !store.plans.isEmpty {
+                ForEach(store.plans) { plan in
+                    planRow(plan)
+                }
+            } else if store.isLoadingOfferings {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 40)
+            } else {
+                Text("Plans are unavailable right now.")
+                    .font(AppFont.body(14))
+                    .foregroundStyle(inkSoft)
+                    .padding(.vertical, 20)
+            }
+        }
+    }
+
+    private func selectDefaultIfNeeded() {
+        if selected == nil {
+            selected = store.plans.first(where: { $0.kind == .annual }) ?? store.plans.first
+        }
+    }
+
+    private func planRow(_ plan: PlanOption) -> some View {
+        let isSelected = selected?.id == plan.id
+        let isAnnual = plan.kind == .annual
+        return Button {
+            UISelectionFeedbackGenerator().selectionChanged()
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                selected = plan
+            }
+        } label: {
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle()
+                        .stroke(isSelected ? Color.clear : Color.white.opacity(0.25), lineWidth: 2)
+                        .background(
+                            Circle().fill(isSelected ? Theme.premiumGold : Color.clear)
+                        )
+                    if isSelected {
+                        Image(systemName: "checkmark")
+                            .font(AppFont.body(11, weight: .heavy))
+                            .foregroundStyle(Theme.cream)
+                    }
+                }
+                .frame(width: 24, height: 24)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 8) {
+                        Text(planTitle(plan))
+                            .font(AppFont.body(17, weight: .bold))
+                            .foregroundStyle(ink)
+                        if isAnnual {
+                            Text("BEST VALUE")
+                                .font(AppFont.body(9, weight: .heavy))
+                                .foregroundStyle(Theme.cream)
+                                .padding(.horizontal, 7).padding(.vertical, 3)
+                                .background(Theme.premiumGold, in: .capsule)
+                        }
+                    }
+                    Text(planSubtitle(plan))
+                        .font(AppFont.body(13))
+                        .foregroundStyle(inkSoft)
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(plan.storeProduct.localizedPriceString)
+                        .font(AppFont.body(17, weight: .bold))
+                        .foregroundStyle(ink)
+                    Text(perUnit(plan))
+                        .font(AppFont.body(11, weight: .semibold))
+                        .foregroundStyle(inkSoft)
+                }
+            }
+            .padding(.horizontal, 16).padding(.vertical, 16)
+            .background(
+                (isSelected ? Theme.cardElevated : Theme.card),
+                in: .rect(cornerRadius: 22, style: .continuous)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .stroke(isSelected ? Theme.premiumGold.opacity(0.55) : Theme.hairline,
+                            lineWidth: isSelected ? 1.5 : 1)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func planTitle(_ p: PlanOption) -> String {
+        switch p.kind {
+        case .annual: return "Yearly"
+        case .monthly: return "Monthly"
+        }
+    }
+
+    private func planSubtitle(_ p: PlanOption) -> String {
+        switch p.kind {
+        case .annual: return "Billed yearly · save with Premium"
+        case .monthly: return "Billed monthly · cancel anytime"
+        }
+    }
+
+    private func perUnit(_ p: PlanOption) -> String {
+        switch p.kind {
+        case .annual: return "per year"
+        case .monthly: return "per month"
+        }
+    }
+
+    private var bottomBar: some View {
+        VStack(spacing: 10) {
+            Button {
+                guard let plan = selected else { return }
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                Task { _ = await store.purchase(plan: plan) }
+            } label: {
+                ZStack {
+                    if store.isPurchasing {
+                        ProgressView().tint(Theme.cream)
+                    } else {
+                        Text(ctaText)
+                            .font(AppFont.body(17, weight: .bold))
+                            .foregroundStyle(Theme.cream)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .frame(height: 58)
+                .background(
+                    LinearGradient(colors: [Theme.premiumGold, Theme.premiumAmber],
+                                   startPoint: .topLeading, endPoint: .bottomTrailing),
+                    in: .capsule
+                )
+                .shadow(color: Theme.premiumAmber.opacity(0.35), radius: 16, y: 8)
+                .opacity(selected == nil ? 0.5 : 1)
+            }
+            .disabled(selected == nil || store.isPurchasing)
+
+            HStack(spacing: 18) {
+                Button("Restore") {
+                    Task { await store.restore() }
+                }
+                .font(AppFont.body(13, weight: .semibold))
+                .foregroundStyle(inkSoft)
+
+                Text("·")
+                    .foregroundStyle(inkSoft.opacity(0.5))
+
+                Text("Cancel anytime")
+                    .font(AppFont.body(13, weight: .medium))
+                    .foregroundStyle(inkSoft)
+            }
+
+            HStack(spacing: 10) {
+                Link("Terms", destination: Self.termsURL)
+                Text("·").foregroundStyle(inkSoft.opacity(0.5))
+                Link("Privacy", destination: Self.privacyURL)
+                Text("·").foregroundStyle(inkSoft.opacity(0.5))
+                Link("EULA", destination: Self.eulaURL)
+            }
+            .font(AppFont.body(11, weight: .semibold))
+            .foregroundStyle(inkSoft)
+
+            Text("Auto-renews until canceled. Subject to Apple's Terms.")
+                .font(AppFont.body(10))
+                .foregroundStyle(inkSoft.opacity(0.7))
+                .multilineTextAlignment(.center)
+                .padding(.bottom, 8)
+        }
+        .padding(.horizontal, 22)
+        .padding(.top, 14)
+        .padding(.bottom, 26)
+        .background(
+            LinearGradient(
+                colors: [bg.opacity(0), bg, bg],
+                startPoint: .top, endPoint: .bottom
+            )
+            .ignoresSafeArea()
+        )
+    }
+
+    private var ctaText: String {
+        guard let plan = selected else { return "Continue" }
+        return plan.kind == .annual ? "Start Yearly" : "Start Monthly"
+    }
+
+    static let termsURL = URL(string: "https://truth-painter-ecf.notion.site/Terms-Of-Service-349216fec84980f1a189da7dc1c4a8bd")!
+    static let privacyURL = URL(string: "https://truth-painter-ecf.notion.site/Privacy-Policy-349216fec84980a192d4fba62a69c312")!
+    static let eulaURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    static let supportURL = URL(string: "https://truth-painter-ecf.notion.site/NutriSnap-Support-349216fec8498026a436dbc210245343")!
+
+    private var legalInfoSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("SUBSCRIPTION DETAILS")
+                .font(AppFont.body(11, weight: .heavy))
+                .foregroundStyle(inkSoft)
+                .tracking(0.9)
+
+            VStack(alignment: .leading, spacing: 10) {
+                infoLine(icon: "arrow.triangle.2.circlepath", title: "Auto-renewing", body: "Your subscription renews automatically at the end of each billing period unless canceled at least 24 hours before the end of the current period.")
+                infoLine(icon: "creditcard.fill", title: "Payment", body: "Payment is charged to your Apple ID at purchase confirmation.")
+                infoLine(icon: "xmark.circle.fill", title: "Cancel anytime", body: "Manage or cancel in Settings › Apple ID › Subscriptions. Cancellation stops the next renewal — current period stays active.")
+                infoLine(icon: "arrow.uturn.backward.circle.fill", title: "Refunds", body: "Refund requests are handled by Apple via reportaproblem.apple.com in accordance with Apple's standard refund policy.")
+            }
+            .padding(14)
+            .background(Theme.card, in: .rect(cornerRadius: 18))
+            .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.hairline, lineWidth: 1))
+
+            VStack(spacing: 8) {
+                HStack(spacing: 14) {
+                    Link(destination: Self.termsURL) {
+                        legalPill(icon: "doc.text.fill", label: "Terms of Use")
+                    }
+                    Link(destination: Self.privacyURL) {
+                        legalPill(icon: "lock.shield.fill", label: "Privacy Policy")
+                    }
+                }
+                HStack(spacing: 14) {
+                    Link(destination: Self.eulaURL) {
+                        legalPill(icon: "checkmark.shield.fill", label: "EULA")
+                    }
+                    Link(destination: URL(string: "https://reportaproblem.apple.com")!) {
+                        legalPill(icon: "arrow.uturn.backward.circle.fill", label: "Request Refund")
+                    }
+                }
+                Link(destination: Self.supportURL) {
+                    legalPill(icon: "questionmark.circle.fill", label: "Support")
+                        .frame(maxWidth: .infinity)
+                }
+            }
+        }
+    }
+
+    private func infoLine(icon: String, title: String, body: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: icon)
+                .font(AppFont.body(12, weight: .bold))
+                .foregroundStyle(Theme.premiumGold)
+                .frame(width: 22, height: 22)
+                .background(Theme.premiumGold.opacity(0.15), in: .circle)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(AppFont.body(13, weight: .bold))
+                    .foregroundStyle(ink)
+                Text(body)
+                    .font(AppFont.body(12, weight: .medium))
+                    .foregroundStyle(inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func legalPill(icon: String, label: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon)
+                .font(AppFont.body(11, weight: .bold))
+            Text(label)
+                .font(AppFont.body(12, weight: .semibold))
+        }
+        .foregroundStyle(ink)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 11)
+        .background(Theme.card, in: .capsule)
+        .overlay(Capsule().stroke(Theme.hairline, lineWidth: 1))
+    }
+}
