@@ -1,0 +1,52 @@
+{
+  "theme": {
+    "style": "Deep near-black canvases lit by warm amber and cool violet radial glows, evoking the feel of a premium health cockpit — part moody wellness spa, part intelligent AI lab. Color language spans burnt amber and ember tones for warmth and nutrition energy, plus electric violet and soft magenta for AI intelligence. Surfaces carry ultra-fine grain texture and translucent glass-morphism layers, with each slide's light source shifting direction and temperature to create visual variety while staying inside the same dark-premium world.",
+    "headlineFont": "font-family: 'Inter', sans-serif; font-weight: 800; — import via @import url('https://fonts.googleapis.com/css2?family=Inter:wght@800;900&display=swap');",
+    "headlineFontSize": 130,
+    "mockupIds": {
+      "iphone": "deep-blue",
+      "ipad": "space-gray"
+    },
+    "palette": {
+      "primary": "#0D0D16",
+      "secondary": "#FF6B35",
+      "accent": "#A855F7"
+    }
+  },
+  "slides": [
+    {
+      "label": "Today Dashboard",
+      "backgroundPrompt": "Abstract digital art with a rich radial bloom of deep amber and warm burnt orange light erupting softly from the center of a near-black canvas, surrounded by ultra-fine grain texture and translucent ember-toned geometric halos dissolving outward in concentric rings, cinematic center-lit volumetric warmth with a faint copper rim catching the halo edges, upper 30% dissolving into pure near-black darkness with zero distraction, subtle depth-of-field blur softening the outer corners. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+      "backgroundUrl": "https://r2-pub.rork.com/app-store-screenshots/f6f44293-c188-4069-adf0-10013ebea90a.png"
+    },
+    {
+      "label": "Weight Progress",
+      "backgroundPrompt": "Abstract 3D rendered environment where soft emerald and cool teal luminescence rises steadily from the lower edge of a deep charcoal canvas, forming gently upward-sweeping aurora-like silk ribbons that bloom into seafoam and mint at mid-frame, frosted translucent glass shards angled along the ribbon edges catching teal rim light, atmospheric haze layering depth into the mid-ground, the upper 30% fading into deep near-black calm with only the faintest green whisper. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+      "backgroundUrl": "https://r2-pub.rork.com/app-store-screenshots/2b1942af-2bf8-449a-b93a-db163d18e168.png"
+    },
+    {
+      "label": "Snap Your Meal",
+      "backgroundPrompt": "Abstract digital art featuring a concentrated honey-gold and warm amber spotlight radiating from the lower center of a deep obsidian background, surrounded by scattered bokeh orbs in muted coral, sage, and burnt sienna floating at varying focal depths, soft volumetric light rays bleeding upward and feathering at the edges, fine grain texture coating the entire surface, upper 30% left dark and uncluttered with only faint distant ember glow trailing off. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+      "backgroundUrl": "https://r2-pub.rork.com/app-store-screenshots/923f1c42-694f-4cc5-8bdb-4a7fa8d2d826.png"
+    },
+    {
+      "label": "Describe Your Meal",
+      "backgroundPrompt": "Minimalist abstract render with a single diffused sphere of cool arctic white and pale silver light descending from directly above onto a deep charcoal-to-near-black gradient canvas, creating a clean vertical column of soft luminescence at center with long feathered shadows stretching horizontally outward, ultra-fine matte grain texture across the entire surface lending editorial tactility, upper zone nearly pure dark with only a subtle pale silver halo bleeding at the very top. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+      "backgroundUrl": "https://r2-pub.rork.com/app-store-screenshots/01ea5114-d354-44d7-b677-eff8235fbd77.png"
+    },
+    {
+      "label": "Meal Breakdown",
+      "backgroundPrompt": "Abstract digital art with sweeping arcs of deep violet, electric magenta, and soft lavender forming layered semi-circular halos across a near-black canvas, hundreds of tiny luminous micro-sparkle particles suspended throughout like stardust catching the purple glow, a soft radial bloom of violet-to-magenta pooling in the lower center with dramatic rim lighting tracing each arc edge, upper 30% receding into deep indigo darkness with only faint scattered sparks. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+      "backgroundUrl": "https://r2-pub.rork.com/app-store-screenshots/2d476723-0dbf-43d2-a621-6ee53b9a112b.png"
+    }
+  ],
+  "headlines": {
+    "en": {
+      "Today Dashboard": "Know<br>Your Day",
+      "Weight Progress": "Real Results",
+      "Snap Your Meal": "Snap It<br>Know It",
+      "Describe Your Meal": "Just Type It",
+      "Meal Breakdown": "Every Nutrient<br>Revealed"
+    }
+  }
+}
