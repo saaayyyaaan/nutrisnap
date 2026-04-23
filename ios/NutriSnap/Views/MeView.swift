@@ -102,9 +102,6 @@ struct MeView: View {
                 appDetailsCard
                     .padding(.horizontal, 20)
 
-                debugCard
-                    .padding(.horizontal, 20)
-
                 dangerZoneCard
                     .padding(.horizontal, 20)
 
@@ -250,59 +247,6 @@ struct MeView: View {
         }
         .background(Theme.card, in: .rect(cornerRadius: 22))
         .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
-    }
-
-    // MARK: Debug (Testing Only)
-    private var debugCard: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 8) {
-                Image(systemName: "hammer.fill")
-                    .font(AppFont.body(12, weight: .bold))
-                    .foregroundStyle(Theme.calorieOrange)
-                Text("DEBUG - TESTING")
-                    .font(AppFont.body(11, weight: .heavy))
-                    .foregroundStyle(Theme.ink)
-                    .tracking(0.8)
-                Spacer()
-            }
-            .padding(.horizontal, 18)
-            .padding(.top, 16)
-            .padding(.bottom, 12)
-
-            Button {
-                UINotificationFeedbackGenerator().notificationOccurred(.warning)
-                storeVM.debugDisablePremium()
-            } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "lock.rotation")
-                        .font(AppFont.body(13, weight: .bold))
-                        .foregroundStyle(Theme.calorieOrange)
-                        .frame(width: 32, height: 32)
-                        .background(Theme.calorieOrange.opacity(0.14), in: .rect(cornerRadius: 9))
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("Reset Premium & Free Scans")
-                            .font(AppFont.body(14, weight: .semibold))
-                            .foregroundStyle(Theme.ink)
-                        Text(storeVM.isPremium
-                             ? "Currently PREMIUM · tap to revoke locally"
-                             : "Currently FREE · \(storeVM.scansRemaining)/3 scans left · tap to reset")
-                            .font(AppFont.body(12, weight: .medium))
-                            .foregroundStyle(Theme.inkSoft)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(AppFont.body(11, weight: .bold))
-                        .foregroundStyle(Theme.inkSoft.opacity(0.5))
-                }
-                .padding(.horizontal, 18)
-                .padding(.vertical, 11)
-                .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .padding(.bottom, 10)
-        }
-        .background(Theme.card, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.calorieOrange.opacity(0.25), lineWidth: 1))
     }
 
     // MARK: Danger Zone
