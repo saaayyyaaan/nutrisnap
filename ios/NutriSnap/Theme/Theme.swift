@@ -14,14 +14,14 @@ enum Theme {
     static let cardElevated = Color(red: 0.975, green: 0.968, blue: 0.955)
     static let hairline = Color.black.opacity(0.06)
 
-    // ——— Whitish gradient light theme ———
-    // Screen background — soft cream → white → faint warm gray sweep
+    // ——— White + silver gradient light theme ———
+    // Screen background — bright white → soft silver sweep
     static let bgGradient = LinearGradient(
         stops: [
-            .init(color: Color(red: 0.995, green: 0.990, blue: 0.978), location: 0.00),
-            .init(color: Color(red: 0.975, green: 0.968, blue: 0.952), location: 0.45),
-            .init(color: Color(red: 0.962, green: 0.952, blue: 0.935), location: 0.80),
-            .init(color: Color(red: 0.978, green: 0.970, blue: 0.955), location: 1.00)
+            .init(color: Color(red: 1.000, green: 1.000, blue: 1.000), location: 0.00),
+            .init(color: Color(red: 0.965, green: 0.968, blue: 0.975), location: 0.40),
+            .init(color: Color(red: 0.905, green: 0.912, blue: 0.925), location: 0.78),
+            .init(color: Color(red: 0.880, green: 0.888, blue: 0.905), location: 1.00)
         ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
