@@ -894,13 +894,8 @@ struct MeView: View {
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.black.opacity(0.08))
-                    Capsule().fill(
-                        LinearGradient(
-                            colors: [tint.opacity(0.75), tint],
-                            startPoint: .leading, endPoint: .trailing
-                        )
-                    )
-                    .frame(width: max(6, geo.size.width * pct))
+                    Capsule().fill(tint)
+                        .frame(width: max(6, geo.size.width * pct))
                 }
             }
             .frame(height: 6)
