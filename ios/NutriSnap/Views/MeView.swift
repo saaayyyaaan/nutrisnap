@@ -413,7 +413,7 @@ struct MeView: View {
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .glossyCard(cornerRadius: 22, highlightOpacity: 0.30, shadowOpacity: 0.08, shadowRadius: 14)
+                .glossyCard(cornerRadius: 22, gradient: Theme.goldGlossGradient, accent: Theme.goldGlossAccent, highlightOpacity: 0.32, shadowOpacity: 0.10, shadowRadius: 16)
             }
             .buttonStyle(.plain)
         }

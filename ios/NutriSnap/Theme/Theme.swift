@@ -30,11 +30,11 @@ enum Theme {
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
 
-    // Option / pill surface gradient — slightly warmer
+    // Option / pill surface gradient — slightly warmer & a touch more prominent
     static let optionGradient = LinearGradient(
         colors: [
-            Color(red: 0.988, green: 0.982, blue: 0.970),
-            Color(red: 0.955, green: 0.946, blue: 0.930)
+            Color(red: 0.972, green: 0.962, blue: 0.945),
+            Color(red: 0.918, green: 0.906, blue: 0.886)
         ],
         startPoint: .top, endPoint: .bottom
     )
