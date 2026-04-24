@@ -80,7 +80,7 @@ struct PaywallView: View {
             ZStack {
                 ForEach(0..<3, id: \.self) { i in
                     Circle()
-                        .stroke(Color.white.opacity(0.08 - Double(i) * 0.02), lineWidth: 1.5)
+                        .stroke(Color.black.opacity(0.08 - Double(i) * 0.02), lineWidth: 1.5)
                         .frame(width: 140 + CGFloat(i * 44), height: 140 + CGFloat(i * 44))
                         .scaleEffect(appeared ? 1 : 0.6)
                         .animation(.spring(response: 1.0, dampingFraction: 0.7).delay(Double(i) * 0.08), value: appeared)
@@ -175,14 +175,14 @@ struct PaywallView: View {
             HStack(spacing: 14) {
                 ZStack {
                     Circle()
-                        .stroke(isSelected ? Color.clear : Color.white.opacity(0.25), lineWidth: 2)
+                        .stroke(isSelected ? Color.clear : Color.black.opacity(0.25), lineWidth: 2)
                         .background(
                             Circle().fill(isSelected ? Theme.premiumGold : Color.clear)
                         )
                     if isSelected {
                         Image(systemName: "checkmark")
                             .font(AppFont.body(11, weight: .heavy))
-                            .foregroundStyle(Theme.cream)
+                            .foregroundStyle(Color.white)
                     }
                 }
                 .frame(width: 24, height: 24)
@@ -195,7 +195,7 @@ struct PaywallView: View {
                         if isAnnual {
                             Text("BEST VALUE")
                                 .font(AppFont.body(9, weight: .heavy))
-                                .foregroundStyle(Theme.cream)
+                                .foregroundStyle(Color.white)
                                 .padding(.horizontal, 7).padding(.vertical, 3)
                                 .background(Theme.premiumGold, in: .capsule)
                         }
@@ -258,11 +258,11 @@ struct PaywallView: View {
             } label: {
                 ZStack {
                     if store.isPurchasing {
-                        ProgressView().tint(Theme.cream)
+                        ProgressView().tint(Color.white)
                     } else {
                         Text(ctaText)
                             .font(AppFont.body(17, weight: .bold))
-                            .foregroundStyle(Theme.cream)
+                            .foregroundStyle(Color.white)
                     }
                 }
                 .frame(maxWidth: .infinity)

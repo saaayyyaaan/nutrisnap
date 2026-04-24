@@ -57,7 +57,7 @@ struct AddMealView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Theme.cream.ignoresSafeArea()
+                Theme.bgGradient.ignoresSafeArea()
                 ScrollView {
                     VStack(spacing: 16) {
                         switch phase {
@@ -124,7 +124,7 @@ struct AddMealView: View {
             }
         }
         .presentationDragIndicator(.visible)
-        .presentationBackground(Theme.creamDeep)
+        .presentationBackground(Theme.cream)
         .task {
             guard !didBootstrap else { return }
             didBootstrap = true
@@ -139,7 +139,7 @@ struct AddMealView: View {
     private var analyzingPanel: some View {
         VStack(spacing: 18) {
             if let image {
-                Color.black.opacity(0.05)
+                Theme.cardElevated
                     .frame(height: 200)
                     .overlay {
                         Image(uiImage: image)
@@ -318,11 +318,11 @@ struct AddMealView: View {
     private func shimmerBar(width: CGFloat) -> some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.08))
+                Capsule().fill(Color.black.opacity(0.08))
                 Capsule()
                     .fill(
                         LinearGradient(
-                            colors: [.clear, Color.white.opacity(0.35), .clear],
+                            colors: [.clear, Color.black.opacity(0.35), .clear],
                             startPoint: .leading, endPoint: .trailing
                         )
                     )
@@ -477,7 +477,7 @@ struct AddMealView: View {
     private var photoPanel: some View {
         VStack(spacing: 14) {
             if let image {
-                Color.black.opacity(0.05)
+                Theme.cardElevated
                     .frame(height: 260)
                     .overlay {
                         Image(uiImage: image)
@@ -508,7 +508,7 @@ struct AddMealView: View {
                         Theme.card
                         RoundedRectangle(cornerRadius: 22)
                             .stroke(style: StrokeStyle(lineWidth: 1.5, dash: [6, 6]))
-                            .foregroundStyle(Color.white.opacity(0.2))
+                            .foregroundStyle(Color.black.opacity(0.12))
                             .padding(4)
                         VStack(spacing: 12) {
                             ZStack {
@@ -667,7 +667,7 @@ struct AddMealView: View {
     private func resultCard(_ r: NutritionResult) -> some View {
         VStack(spacing: 14) {
             if let image {
-                Color.black.opacity(0.05)
+                Theme.cardElevated
                     .frame(height: 180)
                     .overlay {
                         Image(uiImage: image)

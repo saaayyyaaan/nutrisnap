@@ -106,27 +106,12 @@ struct CalendarHistoryView: View {
             .padding(.top, 4)
         }
         .padding(22)
-        .background(
-            LinearGradient(
-                colors: [
-                    Color(red: 0.14, green: 0.14, blue: 0.17),
-                    Color(red: 0.08, green: 0.08, blue: 0.10)
-                ],
-                startPoint: .topLeading, endPoint: .bottomTrailing
-            ),
-            in: .rect(cornerRadius: 28, style: .continuous)
-        )
+        .background(Theme.cardGradient, in: .rect(cornerRadius: 28, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .stroke(
-                    LinearGradient(
-                        colors: [Color.white.opacity(0.18), Color.white.opacity(0.04)],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 1
-                )
+                .stroke(Theme.hairline, lineWidth: 1)
         )
-        .shadow(color: Color.black.opacity(0.45), radius: 22, y: 10)
+        .shadow(color: Color.black.opacity(0.06), radius: 22, y: 10)
     }
 
     private func legendDot(color: Color, label: String) -> some View {
@@ -150,7 +135,7 @@ struct CalendarHistoryView: View {
             VStack(spacing: 4) {
                 Text("\(cal.component(.day, from: date))")
                     .font(AppFont.body(16, weight: isSelected || isToday ? .bold : .semibold))
-                    .foregroundStyle(isSelected ? Color.black : (isToday ? Theme.ink : Theme.ink.opacity(0.78)))
+                    .foregroundStyle(isSelected ? Theme.cream : (isToday ? Theme.ink : Theme.ink.opacity(0.78)))
                 Circle()
                     .fill(hit ? Theme.fatGreen : (hasMeals ? Theme.accent : Color.clear))
                     .frame(width: 5, height: 5)
@@ -162,14 +147,14 @@ struct CalendarHistoryView: View {
                     Circle()
                         .fill(Theme.whiteGradient)
                         .frame(width: 42, height: 42)
-                        .shadow(color: Color.white.opacity(0.35), radius: 10, y: 0)
+                        .shadow(color: Color.black.opacity(0.18), radius: 10, y: 0)
                 } else if isToday {
                     Circle()
                         .stroke(Theme.accent.opacity(0.55), lineWidth: 1.5)
                         .frame(width: 42, height: 42)
                 } else if hasMeals || hit {
                     Circle()
-                        .fill(Color.white.opacity(0.04))
+                        .fill(Color.black.opacity(0.04))
                         .frame(width: 42, height: 42)
                 }
             }

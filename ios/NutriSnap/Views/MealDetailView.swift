@@ -48,16 +48,10 @@ struct MealDetailView: View {
                         }
                 } else {
                     ZStack {
-                        LinearGradient(
-                            stops: [
-                                .init(color: Color(red: 0.075, green: 0.075, blue: 0.090), location: 0.0),
-                                .init(color: Color(red: 0.025, green: 0.025, blue: 0.035), location: 1.0)
-                            ],
-                            startPoint: .top, endPoint: .bottom
-                        )
+                        Theme.cardGradient
                         Text(String(meal.name.prefix(1)).uppercased())
                             .font(AppFont.heading(96, weight: .heavy))
-                            .foregroundStyle(Theme.ink.opacity(0.55))
+                            .foregroundStyle(Theme.ink.opacity(0.35))
                     }
                     .frame(height: 220)
                 }
@@ -73,7 +67,7 @@ struct MealDetailView: View {
                     .padding(.horizontal, 14)
                     .padding(.vertical, 9)
                     .background(.ultraThinMaterial, in: .capsule)
-                    .overlay(Capsule().stroke(Color.white.opacity(0.15), lineWidth: 1))
+                    .overlay(Capsule().stroke(Color.black.opacity(0.15), lineWidth: 1))
                 }
                 .padding(14)
             }
@@ -211,7 +205,7 @@ struct MealDetailView: View {
             .overlay(
                 Capsule().stroke(
                     LinearGradient(
-                        colors: [Color.white.opacity(0.35), Color.white.opacity(0.05)],
+                        colors: [Color.black.opacity(0.35), Color.black.opacity(0.05)],
                         startPoint: .top, endPoint: .bottom
                     ),
                     lineWidth: 1

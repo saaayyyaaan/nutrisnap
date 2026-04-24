@@ -22,8 +22,8 @@ struct OnboardingView: View {
     private let totalSteps = 10
 
     private var optionBg: LinearGradient { Theme.optionGradient }
-    private var ink: Color { Color(red: 0.97, green: 0.97, blue: 0.98) }
-    private var inkSoft: Color { Color(red: 0.68, green: 0.70, blue: 0.76) }
+    private var ink: Color { Theme.ink }
+    private var inkSoft: Color { Theme.inkSoft }
 
     var body: some View {
         ZStack {
@@ -81,7 +81,7 @@ struct OnboardingView: View {
                     .foregroundStyle(ink)
                     .frame(width: 40, height: 40)
                     .background(optionBg, in: .circle)
-                    .overlay(Circle().stroke(Color.white.opacity(0.10), lineWidth: 1))
+                    .overlay(Circle().stroke(Color.black.opacity(0.10), lineWidth: 1))
             }
             .opacity(step > 0 ? 1 : 0)
             .disabled(step == 0)
@@ -141,7 +141,7 @@ struct OnboardingView: View {
                 .foregroundStyle(ink.opacity(0.85))
                 .padding(.horizontal, 14).padding(.vertical, 7)
                 .background(optionBg, in: .capsule)
-                .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 1))
+                .overlay(Capsule().stroke(Color.black.opacity(0.10), lineWidth: 1))
 
                 VStack(spacing: 8) {
                     Text("Welcome to NutriSnap")
@@ -193,29 +193,21 @@ struct OnboardingView: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 14).padding(.vertical, 10)
-        .background(
-            LinearGradient(
-                colors: [
-                    Color(red: 0.13, green: 0.13, blue: 0.16),
-                    Color(red: 0.08, green: 0.08, blue: 0.10)
-                ],
-                startPoint: .topLeading, endPoint: .bottomTrailing
-            ),
-            in: .rect(cornerRadius: 18)
-        )
+        .background(Theme.cardGradient, in: .rect(cornerRadius: 18))
         .overlay(
             RoundedRectangle(cornerRadius: 18)
                 .stroke(
                     LinearGradient(
                         colors: [
-                            Color(red: 1.00, green: 0.82, blue: 0.40).opacity(0.35),
-                            Color.white.opacity(0.06)
+                            Color(red: 1.00, green: 0.75, blue: 0.30).opacity(0.35),
+                            Theme.hairline
                         ],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     ),
                     lineWidth: 1
                 )
         )
+        .shadow(color: Color.black.opacity(0.04), radius: 10, y: 4)
     }
 
     @ViewBuilder
@@ -237,7 +229,7 @@ struct OnboardingView: View {
                     .font(AppFont.body(14, weight: .bold))
                     .foregroundStyle(tint)
             )
-            .shadow(color: .black.opacity(0.4), radius: 4, y: 2)
+            .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
     }
 
     @ViewBuilder
@@ -258,8 +250,9 @@ struct OnboardingView: View {
             .font(AppFont.body(18, weight: .bold))
             .foregroundStyle(color)
             .frame(width: 42, height: 42)
-            .background(Color.white, in: .circle)
-            .shadow(color: .black.opacity(0.5), radius: 8, y: 4)
+            .background(Theme.card, in: .circle)
+            .overlay(Circle().stroke(Theme.hairline, lineWidth: 1))
+            .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
             .offset(appeared ? offset : .zero)
             .opacity(appeared ? 1 : 0)
             .scaleEffect(appeared ? 1 : 0.3)
@@ -272,7 +265,7 @@ struct OnboardingView: View {
             VStack(spacing: 22) {
                 ZStack {
                     Circle()
-                        .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                        .stroke(Color.black.opacity(0.08), lineWidth: 1)
                         .frame(width: 148, height: 148)
                     Circle()
                         .trim(from: 0, to: 0.82)
@@ -283,17 +276,17 @@ struct OnboardingView: View {
                     Circle()
                         .fill(Theme.whiteGradient)
                         .frame(width: 116, height: 116)
-                        .shadow(color: .white.opacity(0.20), radius: 18, y: 8)
+                        .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
 
                     if name.isEmpty {
                         Image(systemName: "person.fill")
                             .font(AppFont.body(44, weight: .semibold))
-                            .foregroundStyle(.black)
+                            .foregroundStyle(Theme.cream)
                             .transition(.scale.combined(with: .opacity))
                     } else {
                         Text(String(name.prefix(1)).uppercased())
                             .font(AppFont.heading(54, weight: .bold))
-                            .foregroundStyle(.black)
+                            .foregroundStyle(Theme.cream)
                             .contentTransition(.opacity)
                             .transition(.scale.combined(with: .opacity))
                     }
@@ -321,7 +314,7 @@ struct OnboardingView: View {
                     .padding(.vertical, 20)
                     .padding(.horizontal, 22)
                     .background(optionBg, in: .rect(cornerRadius: 20))
-                    .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.white.opacity(0.10), lineWidth: 1))
+                    .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.black.opacity(0.10), lineWidth: 1))
 
                 HStack(spacing: 8) {
                     Image(systemName: "lock.fill")
@@ -370,7 +363,7 @@ struct OnboardingView: View {
             VStack(spacing: 22) {
                 ZStack {
                     Circle()
-                        .stroke(Color.white.opacity(0.10), lineWidth: 16)
+                        .stroke(Color.black.opacity(0.10), lineWidth: 16)
                     Circle()
                         .trim(from: 0, to: min(1, Double(age) / 90))
                         .stroke(Theme.silverGradient, style: StrokeStyle(lineWidth: 16, lineCap: .round))
@@ -400,7 +393,7 @@ struct OnboardingView: View {
                             age = new
                         }
                     }), in: 14...90, step: 1)
-                        .tint(.white)
+                        .tint(Theme.ink)
                     ageButton(symbol: "plus", disabled: age >= 90) {
                         if age < 90 { age += 1 }
                     }
@@ -414,10 +407,10 @@ struct OnboardingView: View {
                         } label: {
                             Text("\(quick)")
                                 .font(AppFont.body(14, weight: .bold))
-                                .foregroundStyle(age == quick ? .black : ink)
+                                .foregroundStyle(age == quick ? Theme.cream : ink)
                                 .frame(width: 48, height: 40)
                                 .background(age == quick ? AnyShapeStyle(Theme.whiteGradient) : AnyShapeStyle(optionBg), in: .capsule)
-                                .overlay(Capsule().stroke(Color.white.opacity(age == quick ? 0 : 0.10), lineWidth: 1))
+                                .overlay(Capsule().stroke(Color.black.opacity(age == quick ? 0 : 0.08), lineWidth: 1))
                         }
                     }
                 }
@@ -436,7 +429,7 @@ struct OnboardingView: View {
                 .foregroundStyle(ink)
                 .frame(width: 44, height: 44)
                 .background(optionBg, in: .circle)
-                .overlay(Circle().stroke(Color.white.opacity(0.10), lineWidth: 1))
+                .overlay(Circle().stroke(Color.black.opacity(0.10), lineWidth: 1))
         }
         .disabled(disabled)
         .opacity(disabled ? 0.4 : 1)
@@ -489,7 +482,7 @@ struct OnboardingView: View {
                 }
                 .padding(14)
                 .background(optionBg, in: .rect(cornerRadius: 18))
-                .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.white.opacity(0.10), lineWidth: 1))
+                .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.black.opacity(0.10), lineWidth: 1))
             }
             .padding(.top, 20)
         }
@@ -503,7 +496,7 @@ struct OnboardingView: View {
                     ZStack(alignment: .bottom) {
                         RoundedRectangle(cornerRadius: 14)
                             .fill(optionBg)
-                            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.10), lineWidth: 1))
+                            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.black.opacity(0.10), lineWidth: 1))
                             .frame(width: 60, height: 210)
                         RoundedRectangle(cornerRadius: 14)
                             .fill(Theme.whiteGradient)
@@ -512,7 +505,7 @@ struct OnboardingView: View {
                         VStack(spacing: 4) {
                             Image(systemName: "figure.stand")
                                 .font(AppFont.body(24, weight: .semibold))
-                                .foregroundStyle(.black)
+                                .foregroundStyle(Theme.cream)
                                 .padding(.top, 8)
                             Spacer()
                         }
@@ -545,7 +538,7 @@ struct OnboardingView: View {
                 .padding(.top, 14)
 
                 Slider(value: $heightCm, in: 130...210, step: 1)
-                    .tint(.white)
+                    .tint(Theme.ink)
                     .onChange(of: heightCm) { _, _ in UISelectionFeedbackGenerator().selectionChanged() }
                     .padding(.horizontal, 4)
             }
@@ -604,7 +597,7 @@ struct OnboardingView: View {
             VStack(spacing: 14) {
                 ZStack {
                     Circle()
-                        .stroke(Color.white.opacity(0.10), lineWidth: 14)
+                        .stroke(Color.black.opacity(0.10), lineWidth: 14)
                     Circle()
                         .trim(from: 0, to: min(1, calorieGoal / 3500))
                         .stroke(Theme.silverGradient, style: StrokeStyle(lineWidth: 14, lineCap: .round))
@@ -623,7 +616,7 @@ struct OnboardingView: View {
                 .frame(width: 160, height: 160)
                 .padding(.top, 14)
 
-                Slider(value: $calorieGoal, in: 1200...3500, step: 50).tint(.white)
+                Slider(value: $calorieGoal, in: 1200...3500, step: 50).tint(Theme.ink)
                     .padding(.horizontal, 4)
                     .onChange(of: calorieGoal) { _, _ in
                         if macrosAutoSynced { recalcMacrosFromCalories() }
@@ -650,9 +643,9 @@ struct OnboardingView: View {
                                     Text("Auto")
                                         .font(AppFont.body(11, weight: .bold))
                                 }
-                                .foregroundStyle(.black)
+                                .foregroundStyle(Theme.cream)
                                 .padding(.horizontal, 9).padding(.vertical, 5)
-                                .background(Color.white, in: .capsule)
+                                .background(Theme.ink, in: .capsule)
                             }
                         }
                     }
@@ -684,7 +677,8 @@ struct OnboardingView: View {
                     .font(AppFont.body(12, weight: .bold))
                     .foregroundStyle(iconColor)
                     .frame(width: 28, height: 28)
-                    .background(Color.white, in: .circle)
+                    .background(Theme.cardElevated, in: .circle)
+                    .overlay(Circle().stroke(Theme.hairline, lineWidth: 1))
                 Text(title)
                     .font(AppFont.body(14, weight: .semibold))
                     .foregroundStyle(ink)
@@ -700,14 +694,14 @@ struct OnboardingView: View {
                 }
             }
             Slider(value: value, in: range, step: step)
-                .tint(.white)
+                .tint(Theme.ink)
                 .onChange(of: value.wrappedValue) { _, _ in
                     macrosAutoSynced = false
                 }
         }
         .padding(14)
         .background(optionBg, in: .rect(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.white.opacity(0.10), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.black.opacity(0.10), lineWidth: 1))
     }
 
     private func recalcMacrosFromCalories() {
@@ -805,7 +799,7 @@ struct OnboardingView: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: 56)
                     .background(optionBg, in: .capsule)
-                    .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 1))
+                    .overlay(Capsule().stroke(Color.black.opacity(0.10), lineWidth: 1))
                 }
             }
             .padding(.horizontal, 24)
@@ -873,7 +867,8 @@ struct OnboardingView: View {
                     .font(AppFont.body(13, weight: .bold))
                     .foregroundStyle(iconColor)
                     .frame(width: 32, height: 32)
-                    .background(Color.white, in: .circle)
+                    .background(Theme.cardElevated, in: .circle)
+                    .overlay(Circle().stroke(Theme.hairline, lineWidth: 1))
                 Text(title)
                     .font(AppFont.body(13, weight: .bold))
                     .foregroundStyle(inkSoft)
@@ -891,11 +886,11 @@ struct OnboardingView: View {
                 }
             }
             Slider(value: value, in: 35...180, step: 1)
-                .tint(.white)
+                .tint(Theme.ink)
         }
         .padding(18)
         .background(optionBg, in: .rect(cornerRadius: 20))
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.white.opacity(0.10), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.black.opacity(0.10), lineWidth: 1))
     }
 
     private var weightSummary: String {
@@ -920,11 +915,11 @@ struct OnboardingView: View {
             } label: {
                 Text(step == 0 ? "Let's go" : (step == totalSteps - 2 ? "Almost there" : "Continue"))
                     .font(AppFont.body(17, weight: .semibold))
-                    .foregroundStyle(.black)
+                    .foregroundStyle(Theme.cream)
                     .frame(maxWidth: .infinity)
                     .frame(height: 58)
                     .background(Theme.whiteGradient, in: .capsule)
-                    .shadow(color: .white.opacity(0.25), radius: 14, y: 6)
+                    .shadow(color: Color.black.opacity(0.20), radius: 14, y: 6)
             }
             .disabled(step == 1 && name.trimmingCharacters(in: .whitespaces).isEmpty)
             .opacity(step == 1 && name.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1)
@@ -959,29 +954,29 @@ struct SelectRow: View {
     let iconColor: Color
     let action: () -> Void
 
-    private var optionBg: Color { Color(red: 0.11, green: 0.11, blue: 0.13) }
-    private var ink: Color { Color(red: 0.97, green: 0.97, blue: 0.98) }
-    private var inkSoft: Color { Color(red: 0.62, green: 0.63, blue: 0.68) }
+    private var optionFill: AnyShapeStyle { AnyShapeStyle(Theme.cardGradient) }
+    private var ink: Color { Theme.ink }
+    private var inkSoft: Color { Theme.inkSoft }
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: 14) {
                 ZStack {
-                    Circle().fill(Color.white.opacity(selected ? 0.14 : 0.08))
+                    Circle().fill(selected ? AnyShapeStyle(Color.white.opacity(0.20)) : AnyShapeStyle(iconColor.opacity(0.12)))
                     Image(systemName: icon)
                         .font(AppFont.body(20, weight: .semibold))
-                        .foregroundStyle(iconColor)
+                        .foregroundStyle(selected ? Theme.cream : iconColor)
                 }
                 .frame(width: 48, height: 48)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(AppFont.body(17, weight: .semibold))
-                        .foregroundStyle(selected ? .black : ink)
+                        .foregroundStyle(selected ? Theme.cream : ink)
                     if let subtitle {
                         Text(subtitle)
                             .font(AppFont.body(13))
-                            .foregroundStyle(selected ? Color.black.opacity(0.65) : inkSoft)
+                            .foregroundStyle(selected ? Theme.cream.opacity(0.78) : inkSoft)
                     }
                 }
                 Spacer()
@@ -989,11 +984,12 @@ struct SelectRow: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(selected ? Color.white : optionBg, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(selected ? AnyShapeStyle(Theme.whiteGradient) : optionFill, in: .rect(cornerRadius: 22, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(Color.white.opacity(selected ? 0 : 0.06), lineWidth: 1)
+                    .stroke(selected ? Color.clear : Theme.hairline, lineWidth: 1)
             )
+            .shadow(color: Color.black.opacity(selected ? 0.14 : 0.03), radius: selected ? 10 : 6, y: selected ? 4 : 2)
             .animation(.spring(response: 0.35, dampingFraction: 0.8), value: selected)
         }
         .buttonStyle(.plain)

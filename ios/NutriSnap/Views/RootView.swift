@@ -118,7 +118,7 @@ struct CameraFAB: View {
                 .foregroundStyle(Theme.cream)
                 .frame(width: 60, height: 60)
                 .background(Theme.whiteGradient, in: .circle)
-                .shadow(color: Color.white.opacity(0.25), radius: 14, y: 6)
+                .shadow(color: Color.black.opacity(0.25), radius: 14, y: 6)
         }
         .buttonStyle(.plain)
     }
@@ -136,12 +136,13 @@ struct BottomBar: View {
         .frame(height: 58)
         .background(
             Capsule()
-                .fill(Theme.optionGradient)
+                .fill(.ultraThinMaterial)
+                .overlay(Capsule().fill(Theme.optionGradient))
                 .overlay(
                     Capsule()
-                        .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
+                        .strokeBorder(Color.black.opacity(0.08), lineWidth: 1)
                 )
-                .shadow(color: Color.black.opacity(0.55), radius: 18, y: 6)
+                .shadow(color: Color.black.opacity(0.10), radius: 18, y: 6)
         )
         .fixedSize(horizontal: true, vertical: false)
     }

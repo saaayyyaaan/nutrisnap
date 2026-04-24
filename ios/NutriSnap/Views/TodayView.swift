@@ -95,7 +95,7 @@ struct TodayView: View {
                     .clipShape(.rect(cornerRadius: 10, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                            .stroke(Color.black.opacity(0.12), lineWidth: 1)
                     )
                     .shadow(color: .black.opacity(0.35), radius: 6, y: 3)
                 VStack(alignment: .leading, spacing: -2) {
@@ -186,7 +186,7 @@ struct TodayView: View {
                         .frame(width: 38, height: 38)
                     Text("\(day)")
                         .font(AppFont.body(15, weight: .bold))
-                        .foregroundStyle(isSelected ? Theme.cream : Theme.ink)
+                        .foregroundStyle(isSelected ? Color.white : Theme.ink)
                 }
                 Circle()
                     .fill(hasLogs ? Color(red: 0.97, green: 0.45, blue: 0.18) : Color.clear)
@@ -226,7 +226,7 @@ struct TodayView: View {
             Spacer()
             ZStack {
                 Circle()
-                    .stroke(Color.white.opacity(0.06), lineWidth: 8)
+                    .stroke(Color.black.opacity(0.06), lineWidth: 8)
                 Circle()
                     .trim(from: 0, to: pct)
                     .stroke(
@@ -290,7 +290,7 @@ struct TodayView: View {
 
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.08))
+                    Capsule().fill(Color.black.opacity(0.08))
                     Capsule().fill(accent)
                         .frame(width: max(4, geo.size.width * pct))
                 }
@@ -322,7 +322,7 @@ struct TodayView: View {
             HStack(alignment: .center, spacing: 12) {
                 ZStack {
                     Circle()
-                        .stroke(Color.white.opacity(0.08), lineWidth: 6)
+                        .stroke(Color.black.opacity(0.08), lineWidth: 6)
                     Circle()
                         .trim(from: 0, to: avgPct)
                         .stroke(
@@ -376,9 +376,9 @@ struct TodayView: View {
             ZStack {
                 LinearGradient(
                     colors: [
-                        Color(red: 0.42, green: 0.22, blue: 0.55),
-                        Color(red: 0.32, green: 0.14, blue: 0.48),
-                        Color(red: 0.18, green: 0.08, blue: 0.34)
+                        Color(red: 0.96, green: 0.92, blue: 1.00),
+                        Color(red: 0.92, green: 0.88, blue: 1.00),
+                        Color(red: 0.88, green: 0.84, blue: 0.98)
                     ],
                     startPoint: .topLeading, endPoint: .bottomTrailing
                 )
@@ -400,9 +400,9 @@ struct TodayView: View {
                 .stroke(
                     LinearGradient(
                         colors: [
-                            Color.white.opacity(0.22),
+                            Color.black.opacity(0.22),
                             Color(red: 1.00, green: 0.75, blue: 0.30).opacity(0.35),
-                            Color.white.opacity(0.08)
+                            Color.black.opacity(0.08)
                         ],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     ),
@@ -417,7 +417,7 @@ struct TodayView: View {
             GeometryReader { geo in
                 ZStack(alignment: .bottom) {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(Color.white.opacity(0.08))
+                        .fill(Color.black.opacity(0.08))
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .fill(
                             LinearGradient(
@@ -448,8 +448,8 @@ struct TodayView: View {
                 .foregroundStyle(Theme.ink)
         }
         .padding(.horizontal, 10).padding(.vertical, 6)
-        .background(Color.white.opacity(0.08), in: .capsule)
-        .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 1))
+        .background(Color.black.opacity(0.08), in: .capsule)
+        .overlay(Capsule().stroke(Color.black.opacity(0.10), lineWidth: 1))
     }
 
     private func glanceHeadline(avg: Double) -> String {
@@ -514,16 +514,16 @@ struct TodayView: View {
 struct MealCard: View {
     let meal: Meal
 
-    // Subtle dark palettes — accent used only as a tiny hint, card stays on-theme
+    // Soft pastel palettes — colour hint with light whitish card base
     private static let palettes: [(Color, Color, Color)] = [
-        (Color(red: 0.16, green: 0.14, blue: 0.19), Color(red: 0.10, green: 0.09, blue: 0.12), Color(red: 0.78, green: 0.45, blue: 0.95)),
-        (Color(red: 0.12, green: 0.15, blue: 0.20), Color(red: 0.08, green: 0.10, blue: 0.14), Color(red: 0.40, green: 0.74, blue: 1.00)),
-        (Color(red: 0.11, green: 0.17, blue: 0.15), Color(red: 0.07, green: 0.11, blue: 0.10), Color(red: 0.40, green: 0.90, blue: 0.70)),
-        (Color(red: 0.18, green: 0.14, blue: 0.11), Color(red: 0.11, green: 0.09, blue: 0.07), Color(red: 1.00, green: 0.62, blue: 0.25)),
-        (Color(red: 0.18, green: 0.12, blue: 0.14), Color(red: 0.11, green: 0.08, blue: 0.10), Color(red: 1.00, green: 0.45, blue: 0.58)),
-        (Color(red: 0.13, green: 0.13, blue: 0.19), Color(red: 0.08, green: 0.08, blue: 0.12), Color(red: 0.58, green: 0.60, blue: 1.00)),
-        (Color(red: 0.17, green: 0.15, blue: 0.10), Color(red: 0.11, green: 0.09, blue: 0.07), Color(red: 1.00, green: 0.82, blue: 0.35)),
-        (Color(red: 0.10, green: 0.15, blue: 0.18), Color(red: 0.07, green: 0.10, blue: 0.13), Color(red: 0.45, green: 0.84, blue: 1.00))
+        (Color(red: 0.98, green: 0.94, blue: 1.00), Color(red: 0.94, green: 0.88, blue: 0.99), Color(red: 0.62, green: 0.30, blue: 0.85)),
+        (Color(red: 0.93, green: 0.96, blue: 1.00), Color(red: 0.86, green: 0.92, blue: 1.00), Color(red: 0.22, green: 0.52, blue: 0.95)),
+        (Color(red: 0.92, green: 0.98, blue: 0.94), Color(red: 0.84, green: 0.95, blue: 0.88), Color(red: 0.22, green: 0.68, blue: 0.45)),
+        (Color(red: 1.00, green: 0.95, blue: 0.88), Color(red: 1.00, green: 0.90, blue: 0.78), Color(red: 0.97, green: 0.48, blue: 0.10)),
+        (Color(red: 1.00, green: 0.93, blue: 0.94), Color(red: 1.00, green: 0.87, blue: 0.89), Color(red: 0.94, green: 0.32, blue: 0.45)),
+        (Color(red: 0.95, green: 0.95, blue: 1.00), Color(red: 0.88, green: 0.89, blue: 1.00), Color(red: 0.42, green: 0.44, blue: 0.92)),
+        (Color(red: 1.00, green: 0.97, blue: 0.86), Color(red: 1.00, green: 0.93, blue: 0.74), Color(red: 0.92, green: 0.68, blue: 0.15)),
+        (Color(red: 0.90, green: 0.96, blue: 1.00), Color(red: 0.82, green: 0.93, blue: 1.00), Color(red: 0.22, green: 0.58, blue: 0.92))
     ]
 
     private var palette: (Color, Color, Color) {
@@ -547,7 +547,7 @@ struct MealCard: View {
                 } else {
                     Text(String(meal.name.prefix(1)).uppercased())
                         .font(AppFont.heading(26, weight: .bold))
-                        .foregroundStyle(.white.opacity(0.95))
+                        .foregroundStyle(accent.opacity(0.95))
                 }
             }
             .frame(width: 68, height: 68)
@@ -586,7 +586,7 @@ struct MealCard: View {
             in: .rect(cornerRadius: 20)
         )
         .overlay(RoundedRectangle(cornerRadius: 20).stroke(accent.opacity(0.18), lineWidth: 1))
-        .shadow(color: Color.black.opacity(0.35), radius: 12, y: 6)
+        .shadow(color: accent.opacity(0.12), radius: 12, y: 6)
     }
 
     private func macroTag(color: Color, value: String) -> some View {

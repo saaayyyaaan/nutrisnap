@@ -108,7 +108,7 @@ struct MeView: View {
                 Color.clear.frame(height: 140)
             }
         }
-        .background(Theme.cream.ignoresSafeArea())
+        .background(AmbientBackdrop())
         .sheet(isPresented: $showEditGoals) {
             EditGoalsView().environment(store)
         }
@@ -148,7 +148,8 @@ struct MeView: View {
                     .font(AppFont.body(16, weight: .bold))
                     .foregroundStyle(Theme.ink)
                     .frame(width: 36, height: 36)
-                    .background(Color.white.opacity(0.10), in: .circle)
+                    .background(Theme.optionGradient, in: .circle)
+                    .overlay(Circle().stroke(Theme.hairline, lineWidth: 1))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("You're signed in as Guest")
                         .font(AppFont.body(15, weight: .bold))
@@ -188,14 +189,9 @@ struct MeView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            LinearGradient(
-                colors: [Color(red: 0.13, green: 0.13, blue: 0.15), Color(red: 0.06, green: 0.06, blue: 0.07)],
-                startPoint: .topLeading, endPoint: .bottomTrailing
-            ),
-            in: .rect(cornerRadius: 22)
-        )
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Color.white.opacity(0.08), lineWidth: 1))
+        .background(Theme.cardGradient, in: .rect(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
+        .shadow(color: Color.black.opacity(0.04), radius: 12, y: 6)
     }
 
     // MARK: App Actions (Share)
@@ -327,7 +323,7 @@ struct MeView: View {
                     HStack(spacing: 6) {
                         Text("Premium active")
                             .font(AppFont.body(16, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02))
                         Text("PRO")
                             .font(AppFont.body(9, weight: .heavy))
                             .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02))
@@ -336,7 +332,7 @@ struct MeView: View {
                     }
                     Text("Unlimited AI meal scans")
                         .font(AppFont.body(12, weight: .medium))
-                        .foregroundStyle(Color.white.opacity(0.85))
+                        .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02).opacity(0.8))
                 }
                 Spacer()
                 Image(systemName: "checkmark.seal.fill")
@@ -389,7 +385,7 @@ struct MeView: View {
                         HStack(spacing: 6) {
                             Text("Go Premium")
                                 .font(AppFont.body(17, weight: .bold))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02))
                             Text("PRO")
                                 .font(AppFont.body(9, weight: .heavy))
                                 .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02))
@@ -398,15 +394,15 @@ struct MeView: View {
                         }
                         Text(scanStatusText)
                             .font(AppFont.body(13, weight: .medium))
-                            .foregroundStyle(Color.white.opacity(0.85))
+                            .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02).opacity(0.8))
                             .multilineTextAlignment(.leading)
                         HStack(spacing: 6) {
                             Text("Unlock unlimited scans")
                                 .font(AppFont.body(13, weight: .semibold))
-                                .foregroundStyle(Color(red: 1.0, green: 0.94, blue: 0.70))
+                                .foregroundStyle(Color(red: 0.35, green: 0.22, blue: 0.04))
                             Image(systemName: "arrow.right")
                                 .font(AppFont.body(11, weight: .bold))
-                                .foregroundStyle(Color(red: 1.0, green: 0.94, blue: 0.70))
+                                .foregroundStyle(Color(red: 0.35, green: 0.22, blue: 0.04))
                         }
                         .padding(.top, 2)
                     }
@@ -480,7 +476,7 @@ struct MeView: View {
                     )
                 Text(initial)
                     .font(AppFont.heading(22, weight: .heavy))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.cream)
             }
             .frame(width: 56, height: 56)
 
@@ -508,15 +504,15 @@ struct MeView: View {
             Button { showEditGoals = true } label: {
                 Text("Edit")
                     .font(AppFont.body(13, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.cream)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
                     .background(Theme.ink, in: .capsule)
             }
         }
         .padding(14)
-        .background(.white, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.ink.opacity(0.05), lineWidth: 1))
+        .background(Theme.cardGradient, in: .rect(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
     }
 
     private var goalTint: Color {
@@ -564,23 +560,15 @@ struct MeView: View {
                     Text("Log")
                         .font(AppFont.body(13, weight: .bold))
                 }
-                .foregroundStyle(Color.black)
+                .foregroundStyle(Theme.cream)
                 .padding(.horizontal, 14).padding(.vertical, 9)
-                .background(Color.white.opacity(0.95), in: .capsule)
+                .background(Theme.ink, in: .capsule)
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                LinearGradient(
-                    colors: [Color(red: 0.13, green: 0.13, blue: 0.15), Color(red: 0.06, green: 0.06, blue: 0.07)],
-                    startPoint: .topLeading, endPoint: .bottomTrailing
-                ),
-                in: .rect(cornerRadius: 22)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 22)
-                    .stroke(Color.white.opacity(0.08), lineWidth: 1)
-            )
+            .background(Theme.cardGradient, in: .rect(cornerRadius: 22))
+            .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
+            .shadow(color: Color.black.opacity(0.04), radius: 12, y: 6)
         }
         .buttonStyle(.plain)
     }
@@ -601,7 +589,7 @@ struct MeView: View {
                         )
                     Text("\(store.profile.streak)")
                         .font(AppFont.body(16, weight: .heavy))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Theme.cream)
                         .offset(y: 8)
                 }
                 .frame(height: 54)
@@ -622,7 +610,7 @@ struct MeView: View {
                             .font(AppFont.body(9, weight: .bold))
                             .foregroundStyle(Theme.inkSoft)
                         Circle()
-                            .fill(completed.contains(i) ? Theme.premiumAmber : Color.white.opacity(0.10))
+                            .fill(completed.contains(i) ? Theme.premiumAmber : Color.black.opacity(0.10))
                             .frame(width: 6, height: 6)
                             .overlay(
                                 Circle()
@@ -705,7 +693,7 @@ struct MeView: View {
                 }
             }
             .padding(3)
-            .background(Color.white.opacity(0.06), in: .capsule)
+            .background(Color.black.opacity(0.06), in: .capsule)
 
             HStack(spacing: 6) {
                 Image(systemName: "sparkles")
@@ -765,7 +753,7 @@ struct MeView: View {
                         .font(AppFont.body(10, weight: .medium))
                         .foregroundStyle(Theme.inkSoft)
                     AxisGridLine()
-                        .foregroundStyle(Color.white.opacity(0.06))
+                        .foregroundStyle(Color.black.opacity(0.06))
                 }
             }
             .chartXAxis {
@@ -923,7 +911,7 @@ struct MeView: View {
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.08))
+                    Capsule().fill(Color.black.opacity(0.08))
                     Capsule().fill(tint)
                         .frame(width: max(6, geo.size.width * pct))
                 }
@@ -1045,7 +1033,7 @@ struct MeView: View {
     }
 
     private var divider: some View {
-        Rectangle().fill(Color.white.opacity(0.06)).frame(height: 1).padding(.leading, 58)
+        Rectangle().fill(Color.black.opacity(0.06)).frame(height: 1).padding(.leading, 58)
     }
 
     private func detailRow(icon: String, tint: Color, title: String, subtitle: String) -> some View {
@@ -1111,8 +1099,8 @@ struct MeView: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.white, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.ink.opacity(0.05), lineWidth: 1))
+        .background(Theme.cardGradient, in: .rect(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
     }
 
     private var miniDivider: some View {
@@ -1151,7 +1139,7 @@ struct MeView: View {
                 Circle().fill(Theme.ink)
                 Text(initial)
                     .font(AppFont.body(16, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Theme.cream)
             }
             .frame(width: 44, height: 44)
 
@@ -1172,13 +1160,13 @@ struct MeView: View {
                     .foregroundStyle(Theme.ink)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
-                    .background(.white, in: .capsule)
-                    .overlay(Capsule().stroke(Theme.ink.opacity(0.1), lineWidth: 1))
+                    .background(Theme.cardElevated, in: .capsule)
+                    .overlay(Capsule().stroke(Theme.hairline, lineWidth: 1))
             }
         }
         .padding(12)
-        .background(.white, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.ink.opacity(0.05), lineWidth: 1))
+        .background(Theme.cardGradient, in: .rect(cornerRadius: 22))
+        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
     }
 
     private var initial: String {
@@ -1224,7 +1212,7 @@ struct LogWeightSheet: View {
             }
 
             Slider(value: $weight, in: 35...180, step: 0.1)
-                .tint(.white)
+                .tint(Theme.ink)
                 .padding(.horizontal, 24)
 
             Button {
@@ -1234,10 +1222,10 @@ struct LogWeightSheet: View {
             } label: {
                 Text("Save")
                     .font(AppFont.body(16, weight: .bold))
-                    .foregroundStyle(Color.black)
+                    .foregroundStyle(Theme.cream)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
-                    .background(Color.white, in: .capsule)
+                    .background(Theme.ink, in: .capsule)
             }
             .padding(.horizontal, 20)
 
@@ -1278,7 +1266,7 @@ fileprivate func weightRow(title: String, value: Binding<Double>, tint: Color) -
 }
 
 fileprivate let goalsOptionBg = LinearGradient(
-    colors: [Color(red: 0.17, green: 0.17, blue: 0.20), Color(red: 0.10, green: 0.10, blue: 0.12)],
+    colors: [Color(red: 0.995, green: 0.990, blue: 0.982), Color(red: 0.965, green: 0.958, blue: 0.942)],
     startPoint: .top, endPoint: .bottom
 )
 
@@ -1288,7 +1276,7 @@ fileprivate struct GoalsSectionCard<Content: View>: View {
         content()
             .padding(16)
             .background(goalsOptionBg, in: .rect(cornerRadius: 22, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.black.opacity(0.10), lineWidth: 1))
     }
 }
 
@@ -1360,8 +1348,8 @@ struct EditGoalsView: View {
                         Text("Weight").font(AppFont.body(13, weight: .semibold)).foregroundStyle(Theme.inkSoft).textCase(.uppercase).padding(.top, 8)
                         GoalsSectionCard {
                             VStack(spacing: 12) {
-                                weightRow(title: "Current", value: $currentWeight, tint: .white)
-                                weightRow(title: "Target", value: $targetWeight, tint: .white)
+                                weightRow(title: "Current", value: $currentWeight, tint: Theme.ink)
+                                weightRow(title: "Target", value: $targetWeight, tint: Theme.ink)
                             }
                         }
 
@@ -1389,7 +1377,7 @@ struct EditGoalsView: View {
                                     Text("Auto-calculate")
                                 }
                                 .font(AppFont.body(14, weight: .semibold))
-                                .foregroundStyle(.black)
+                                .foregroundStyle(Theme.cream)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 12)
                                 .background(Theme.whiteGradient, in: .capsule)
