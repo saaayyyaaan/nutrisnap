@@ -247,8 +247,39 @@ struct BigMacro: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(gradient, in: .rect(cornerRadius: 20))
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(accent.opacity(0.22), lineWidth: 1))
+        .background(
+            ZStack {
+                gradient
+                LinearGradient(
+                    colors: [Color.white.opacity(0.35), Color.white.opacity(0.0), Color.black.opacity(0.08)],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .blendMode(.plusLighter)
+                RadialGradient(
+                    colors: [Color.white.opacity(0.4), .clear],
+                    center: .init(x: 0.2, y: 0.1), startRadius: 0, endRadius: 140
+                )
+                .blendMode(.plusLighter)
+            }
+            .clipShape(.rect(cornerRadius: 20, style: .continuous))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .stroke(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.5), accent.opacity(0.22)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .trim(from: 0.0, to: 0.5)
+                .stroke(Color.white.opacity(0.24), lineWidth: 1)
+                .blur(radius: 0.4)
+        )
+        .shadow(color: Color.black.opacity(0.09), radius: 10, y: 4)
     }
 }
 

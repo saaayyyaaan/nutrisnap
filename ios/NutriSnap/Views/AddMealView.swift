@@ -124,7 +124,6 @@ struct AddMealView: View {
             }
         }
         .presentationDragIndicator(.visible)
-        .presentationBackground(Theme.cream)
         .task {
             guard !didBootstrap else { return }
             didBootstrap = true
@@ -705,10 +704,18 @@ struct AddMealView: View {
                 }
 
                 HStack(spacing: 8) {
-                    macroChip(icon: "flame.fill", value: "\(Int(r.calories))", unit: "cal", bg: Theme.calorieBg, fg: Theme.calorieOrange)
-                    macroChip(icon: "bolt.fill", value: "\(Int(r.protein))g", unit: "P", bg: Theme.proteinBg, fg: Theme.proteinPurple)
-                    macroChip(icon: "drop.fill", value: "\(Int(r.fat))g", unit: "F", bg: Theme.fatBg, fg: Theme.fatGreen)
-                    macroChip(icon: "leaf.fill", value: "\(Int(r.carbs))g", unit: "C", bg: Theme.carbBg, fg: Theme.carbGreen)
+                    macroChip(icon: "flame.fill", value: "\(Int(r.calories))", unit: "cal",
+                              gradient: LinearGradient(colors: [Theme.calorieBg, Theme.calorieDeep], startPoint: .topLeading, endPoint: .bottomTrailing),
+                              fg: Theme.calorieOrange)
+                    macroChip(icon: "bolt.fill", value: "\(Int(r.protein))g", unit: "P",
+                              gradient: LinearGradient(colors: [Theme.proteinBg, Theme.proteinDeep], startPoint: .topLeading, endPoint: .bottomTrailing),
+                              fg: Theme.proteinPurple)
+                    macroChip(icon: "drop.fill", value: "\(Int(r.fat))g", unit: "F",
+                              gradient: LinearGradient(colors: [Theme.fatBg, Theme.fatDeep], startPoint: .topLeading, endPoint: .bottomTrailing),
+                              fg: Theme.fatGreen)
+                    macroChip(icon: "leaf.fill", value: "\(Int(r.carbs))g", unit: "C",
+                              gradient: LinearGradient(colors: [Theme.carbBg, Theme.carbDeep], startPoint: .topLeading, endPoint: .bottomTrailing),
+                              fg: Theme.carbGreen)
                 }
 
                 if !r.insight.isEmpty {
@@ -754,7 +761,7 @@ struct AddMealView: View {
         return String(first).uppercased()
     }
 
-    private func macroChip(icon: String, value: String, unit: String, bg: Color, fg: Color) -> some View {
+    private func macroChip(icon: String, value: String, unit: String, gradient: LinearGradient, fg: Color) -> some View {
         VStack(spacing: 4) {
             Image(systemName: icon)
                 .font(AppFont.body(12, weight: .bold))
@@ -768,7 +775,33 @@ struct AddMealView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-        .background(bg, in: .rect(cornerRadius: 14))
+        .background(
+            ZStack {
+                gradient
+                LinearGradient(
+                    colors: [Color.white.opacity(0.32), Color.white.opacity(0.0), Color.black.opacity(0.06)],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .blendMode(.plusLighter)
+                RadialGradient(
+                    colors: [Color.white.opacity(0.35), .clear],
+                    center: .init(x: 0.2, y: 0.1), startRadius: 0, endRadius: 90
+                )
+                .blendMode(.plusLighter)
+            }
+            .clipShape(.rect(cornerRadius: 14, style: .continuous))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.5), fg.opacity(0.22)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+        )
+        .shadow(color: Color.black.opacity(0.06), radius: 6, y: 2)
     }
 }
 
