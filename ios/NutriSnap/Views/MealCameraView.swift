@@ -211,7 +211,33 @@ struct MealCameraView: View {
             }
             .padding(20)
             .padding(.bottom, 10)
-            .background(Theme.bgGradient)
+            .background(
+                ZStack {
+                    LinearGradient(
+                        colors: [
+                            Color(red: 0.96, green: 0.965, blue: 0.975),
+                            Color(red: 0.90, green: 0.91, blue: 0.93),
+                            Color(red: 0.85, green: 0.86, blue: 0.88)
+                        ],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    )
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(0.55),
+                            Color.white.opacity(0.0)
+                        ],
+                        startPoint: .top, endPoint: .center
+                    )
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(0.35),
+                            Color.white.opacity(0.0)
+                        ],
+                        startPoint: .leading, endPoint: .trailing
+                    )
+                    .blendMode(.plusLighter)
+                }
+            )
             .overlay(alignment: .top) {
                 Capsule()
                     .fill(Theme.inkSoft.opacity(0.35))
