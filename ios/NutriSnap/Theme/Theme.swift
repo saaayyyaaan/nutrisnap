@@ -79,20 +79,20 @@ enum Theme {
 
     // Macro palette — prominent gradient finish: crisp white highlight → rich pastel → saturated deep tone
     static let calorieOrange = Color(red: 0.97, green: 0.48, blue: 0.10)
-    static let calorieBg = Color(red: 1.000, green: 0.965, blue: 0.905)
-    static let calorieDeep = Color(red: 1.000, green: 0.905, blue: 0.790)
+    static let calorieBg = Color(red: 1.000, green: 0.920, blue: 0.800)
+    static let calorieDeep = Color(red: 0.995, green: 0.785, blue: 0.560)
 
     static let proteinPurple = Color(red: 0.92, green: 0.28, blue: 0.45)
-    static let proteinBg = Color(red: 1.000, green: 0.955, blue: 0.955)
-    static let proteinDeep = Color(red: 1.000, green: 0.895, blue: 0.905)
+    static let proteinBg = Color(red: 1.000, green: 0.895, blue: 0.905)
+    static let proteinDeep = Color(red: 0.995, green: 0.770, blue: 0.800)
 
     static let fatGreen = Color(red: 0.22, green: 0.50, blue: 0.92)
-    static let fatBg = Color(red: 0.948, green: 0.965, blue: 1.000)
-    static let fatDeep = Color(red: 0.860, green: 0.905, blue: 1.000)
+    static let fatBg = Color(red: 0.895, green: 0.930, blue: 1.000)
+    static let fatDeep = Color(red: 0.730, green: 0.820, blue: 1.000)
 
     static let carbBlue = Color(red: 0.22, green: 0.60, blue: 0.36)
-    static let carbBg = Color(red: 0.948, green: 0.990, blue: 0.948)
-    static let carbDeep = Color(red: 0.870, green: 0.955, blue: 0.880)
+    static let carbBg = Color(red: 0.895, green: 0.975, blue: 0.905)
+    static let carbDeep = Color(red: 0.745, green: 0.935, blue: 0.790)
     static let carbGreen = Color(red: 0.22, green: 0.62, blue: 0.34)
 
     static let summaryBg = Color(red: 0.96, green: 0.92, blue: 1.00)
