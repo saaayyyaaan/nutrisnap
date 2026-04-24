@@ -243,17 +243,35 @@ struct TodayView: View {
         }
         .padding(18)
         .background(
-            LinearGradient(
-                colors: [Theme.calorieBg, Theme.calorieDeep],
-                startPoint: .topLeading, endPoint: .bottomTrailing
-            ),
-            in: .rect(cornerRadius: 24)
+            ZStack {
+                LinearGradient(
+                    colors: [Theme.calorieBg, Theme.calorieDeep],
+                    startPoint: .topLeading, endPoint: .bottomTrailing
+                )
+                RadialGradient(
+                    colors: [Color.white.opacity(0.75), .clear],
+                    center: .topLeading, startRadius: 0, endRadius: 220
+                )
+                .blendMode(.plusLighter)
+                RadialGradient(
+                    colors: [Theme.calorieOrange.opacity(0.28), .clear],
+                    center: .bottomTrailing, startRadius: 0, endRadius: 260
+                )
+            }
+            .clipShape(.rect(cornerRadius: 24, style: .continuous))
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 24)
-                .stroke(Theme.calorieOrange.opacity(0.22), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .stroke(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.9), Theme.calorieOrange.opacity(0.35)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
         )
-        .shadow(color: Theme.calorieOrange.opacity(0.12), radius: 20, y: 8)
+        .shadow(color: Theme.calorieOrange.opacity(0.28), radius: 22, y: 10)
+        .shadow(color: Color.black.opacity(0.06), radius: 4, y: 2)
     }
 
     // MARK: - Macro mini-card (colorful)
@@ -299,8 +317,33 @@ struct TodayView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(bg, in: .rect(cornerRadius: 20))
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(accent.opacity(0.22), lineWidth: 1))
+        .background(
+            ZStack {
+                bg
+                RadialGradient(
+                    colors: [Color.white.opacity(0.85), .clear],
+                    center: .topLeading, startRadius: 0, endRadius: 140
+                )
+                .blendMode(.plusLighter)
+                RadialGradient(
+                    colors: [accent.opacity(0.22), .clear],
+                    center: .bottomTrailing, startRadius: 0, endRadius: 160
+                )
+            }
+            .clipShape(.rect(cornerRadius: 20, style: .continuous))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .stroke(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.9), accent.opacity(0.38)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+        )
+        .shadow(color: accent.opacity(0.22), radius: 14, y: 8)
+        .shadow(color: Color.black.opacity(0.04), radius: 3, y: 1)
     }
 
     // MARK: - Insight
