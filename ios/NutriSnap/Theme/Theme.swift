@@ -173,13 +173,37 @@ extension View {
             .shadow(color: Color.black.opacity(shadowOpacity), radius: shadowRadius, y: 4)
     }
 
-    /// Plain white card: soft white gradient, hairline border, gentle shadow — NO glossy highlights.
+    /// Plain white card: soft white gradient with a subtle glossy white highlight, hairline border, gentle shadow.
     func plainWhiteCard(cornerRadius: CGFloat = 22) -> some View {
         self
-            .background(Theme.cardGradient, in: .rect(cornerRadius: cornerRadius, style: .continuous))
+            .background(
+                ZStack {
+                    Theme.cardGradient
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(0.55),
+                            Color.white.opacity(0.0)
+                        ],
+                        startPoint: .top, endPoint: .center
+                    )
+                    .blendMode(.plusLighter)
+                    RadialGradient(
+                        colors: [Color.white.opacity(0.35), .clear],
+                        center: .init(x: 0.18, y: 0.08), startRadius: 0, endRadius: 180
+                    )
+                    .blendMode(.plusLighter)
+                }
+                .clipShape(.rect(cornerRadius: cornerRadius, style: .continuous))
+            )
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .stroke(Theme.hairline, lineWidth: 1)
+                    .stroke(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.5), Theme.hairline],
+                            startPoint: .topLeading, endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 1
+                    )
             )
             .shadow(color: Color.black.opacity(0.05), radius: 10, y: 4)
     }
