@@ -218,15 +218,20 @@ struct PaywallView: View {
             .padding(.horizontal, 16).padding(.vertical, 16)
             .glossyCard(
                 cornerRadius: 22,
-                accent: isSelected ? Theme.ink : Theme.silverGlossAccent,
-                highlightOpacity: isSelected ? 0.32 : 0.28,
-                shadowOpacity: isSelected ? 0.12 : 0.06,
+                gradient: (isSelected && isAnnual) ? Theme.goldGlossGradient : Theme.silverGlossGradient,
+                accent: (isSelected && isAnnual) ? Theme.goldGlossAccent : (isSelected ? Theme.ink : Theme.silverGlossAccent),
+                highlightOpacity: isSelected ? 0.38 : 0.28,
+                shadowOpacity: (isSelected && isAnnual) ? 0.18 : (isSelected ? 0.12 : 0.06),
                 shadowRadius: isSelected ? 14 : 8
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(isSelected ? Theme.ink.opacity(0.55) : Color.clear,
-                            lineWidth: isSelected ? 1.5 : 0)
+                    .stroke(
+                        (isSelected && isAnnual)
+                            ? AnyShapeStyle(LinearGradient(colors: [Theme.goldGlossAccent.opacity(0.85), Color(red: 0.78, green: 0.58, blue: 0.18).opacity(0.65)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                            : (isSelected ? AnyShapeStyle(Theme.ink.opacity(0.55)) : AnyShapeStyle(Color.clear)),
+                        lineWidth: isSelected ? 1.8 : 0
+                    )
             )
         }
         .buttonStyle(.plain)

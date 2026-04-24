@@ -118,6 +118,17 @@ enum Theme {
         ],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
+
+    // ——— Gold gloss gradient (champagne white → warm gold) ———
+    static let goldGlossGradient = LinearGradient(
+        colors: [
+            Color(red: 1.000, green: 0.985, blue: 0.930),
+            Color(red: 0.985, green: 0.915, blue: 0.740),
+            Color(red: 0.935, green: 0.820, blue: 0.540)
+        ],
+        startPoint: .topLeading, endPoint: .bottomTrailing
+    )
+    static let goldGlossAccent = Color(red: 0.82, green: 0.62, blue: 0.22)
 }
 
 /// Glossy pearl/silver card background — matches the nutrition macro card sheen
