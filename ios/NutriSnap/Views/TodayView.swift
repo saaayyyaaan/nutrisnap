@@ -248,10 +248,16 @@ struct TodayView: View {
                     colors: [Theme.calorieBg, Theme.calorieDeep],
                     startPoint: .topLeading, endPoint: .bottomTrailing
                 )
-                RadialGradient(
-                    colors: [Color.white.opacity(0.55), .clear],
-                    center: .topLeading, startRadius: 0, endRadius: 220
+                LinearGradient(
+                    colors: [Color.white.opacity(0.65), Color.white.opacity(0.0), Color.black.opacity(0.08)],
+                    startPoint: .top, endPoint: .bottom
                 )
+                .blendMode(.plusLighter)
+                RadialGradient(
+                    colors: [Color.white.opacity(0.9), .clear],
+                    center: .init(x: 0.15, y: 0.1), startRadius: 0, endRadius: 180
+                )
+                .blendMode(.plusLighter)
             }
             .clipShape(.rect(cornerRadius: 24, style: .continuous))
         )
@@ -259,13 +265,19 @@ struct TodayView: View {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(
                     LinearGradient(
-                        colors: [Color.white.opacity(0.8), Theme.calorieOrange.opacity(0.18)],
+                        colors: [Color.white.opacity(0.95), Theme.calorieOrange.opacity(0.25)],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     ),
                     lineWidth: 1
                 )
         )
-        .shadow(color: Color.black.opacity(0.05), radius: 10, y: 4)
+        .overlay(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .trim(from: 0.0, to: 0.5)
+                .stroke(Color.white.opacity(0.55), lineWidth: 1)
+                .blur(radius: 0.5)
+        )
+        .shadow(color: Color.black.opacity(0.10), radius: 14, y: 6)
     }
 
     // MARK: - Macro mini-card (colorful)
@@ -314,10 +326,16 @@ struct TodayView: View {
         .background(
             ZStack {
                 bg
-                RadialGradient(
-                    colors: [Color.white.opacity(0.6), .clear],
-                    center: .topLeading, startRadius: 0, endRadius: 140
+                LinearGradient(
+                    colors: [Color.white.opacity(0.7), Color.white.opacity(0.0), Color.black.opacity(0.08)],
+                    startPoint: .top, endPoint: .bottom
                 )
+                .blendMode(.plusLighter)
+                RadialGradient(
+                    colors: [Color.white.opacity(0.85), .clear],
+                    center: .init(x: 0.2, y: 0.1), startRadius: 0, endRadius: 120
+                )
+                .blendMode(.plusLighter)
             }
             .clipShape(.rect(cornerRadius: 20, style: .continuous))
         )
@@ -325,13 +343,19 @@ struct TodayView: View {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .stroke(
                     LinearGradient(
-                        colors: [Color.white.opacity(0.8), accent.opacity(0.18)],
+                        colors: [Color.white.opacity(0.95), accent.opacity(0.22)],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     ),
                     lineWidth: 1
                 )
         )
-        .shadow(color: Color.black.opacity(0.05), radius: 8, y: 3)
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .trim(from: 0.0, to: 0.5)
+                .stroke(Color.white.opacity(0.5), lineWidth: 1)
+                .blur(radius: 0.4)
+        )
+        .shadow(color: Color.black.opacity(0.09), radius: 10, y: 4)
     }
 
     // MARK: - Insight
@@ -614,11 +638,17 @@ struct MealCard: View {
         .padding(12)
         .background(
             ZStack {
-                LinearGradient(colors: [start, end], startPoint: .topLeading, endPoint: .bottomTrailing)
-                RadialGradient(
-                    colors: [Color.white.opacity(0.55), .clear],
-                    center: .topLeading, startRadius: 0, endRadius: 180
+                LinearGradient(colors: [start.opacity(0.92), end.opacity(0.96)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                LinearGradient(
+                    colors: [Color.white.opacity(0.6), Color.white.opacity(0.0), Color.black.opacity(0.07)],
+                    startPoint: .top, endPoint: .bottom
                 )
+                .blendMode(.plusLighter)
+                RadialGradient(
+                    colors: [Color.white.opacity(0.85), .clear],
+                    center: .init(x: 0.2, y: 0.1), startRadius: 0, endRadius: 160
+                )
+                .blendMode(.plusLighter)
             }
             .clipShape(.rect(cornerRadius: 20, style: .continuous))
         )
@@ -626,13 +656,19 @@ struct MealCard: View {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .stroke(
                     LinearGradient(
-                        colors: [Color.white.opacity(0.75), accent.opacity(0.18)],
+                        colors: [Color.white.opacity(0.9), accent.opacity(0.25)],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     ),
                     lineWidth: 1
                 )
         )
-        .shadow(color: Color.black.opacity(0.05), radius: 8, y: 3)
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .trim(from: 0.0, to: 0.5)
+                .stroke(Color.white.opacity(0.5), lineWidth: 1)
+                .blur(radius: 0.4)
+        )
+        .shadow(color: Color.black.opacity(0.09), radius: 10, y: 4)
     }
 
     private func macroTag(label: String, color: Color, value: String) -> some View {
