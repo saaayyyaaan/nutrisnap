@@ -665,7 +665,7 @@ struct MealCard: View {
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .trim(from: 0.0, to: 0.5)
-                .stroke(Color.white.opacity(0.5), lineWidth: 1)
+                .stroke(Color.white.opacity(0.22), lineWidth: 1)
                 .blur(radius: 0.4)
         )
         .shadow(color: Color.black.opacity(0.09), radius: 10, y: 4)
