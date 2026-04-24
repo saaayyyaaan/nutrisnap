@@ -170,20 +170,20 @@ struct MealCameraView: View {
                     if describeText.isEmpty {
                         Text("e.g. grilled chicken bowl with rice and avocado")
                             .font(AppFont.body(16))
-                            .foregroundStyle(Theme.inkSoft.opacity(0.7))
+                            .foregroundStyle(Theme.inkSoft.opacity(0.75))
                             .padding(.horizontal, 16)
                             .padding(.vertical, 14)
                     }
                     TextEditor(text: $describeText)
                         .font(AppFont.body(16))
                         .foregroundStyle(Theme.ink)
-                        .tint(.white)
+                        .tint(Theme.ink)
                         .scrollContentBackground(.hidden)
                         .padding(10)
                         .frame(minHeight: 140)
                         .focused($descFocused)
                 }
-                .background(Theme.cardElevated, in: .rect(cornerRadius: 18))
+                .background(Color.white, in: .rect(cornerRadius: 18))
                 .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.hairline, lineWidth: 1))
 
                 Button {
@@ -197,42 +197,33 @@ struct MealCameraView: View {
                         Text("Log this meal")
                     }
                     .font(AppFont.body(16, weight: .semibold))
-                    .foregroundStyle(.black)
+                    .foregroundStyle(Color.white)
                     .frame(maxWidth: .infinity)
                     .frame(height: 52)
                     .background(Theme.whiteGradient, in: .capsule)
-                    .shadow(color: .white.opacity(0.15), radius: 14, y: 4)
+                    .shadow(color: Color.black.opacity(0.18), radius: 14, y: 6)
                     .opacity(describeText.trimmingCharacters(in: .whitespaces).isEmpty ? 0.45 : 1)
                 }
                 .disabled(describeText.trimmingCharacters(in: .whitespaces).isEmpty)
             }
             .padding(20)
             .padding(.bottom, 10)
-            .background(
-                LinearGradient(
-                    stops: [
-                        .init(color: Color(red: 0.055, green: 0.055, blue: 0.070), location: 0.00),
-                        .init(color: Color(red: 0.022, green: 0.022, blue: 0.032), location: 0.55),
-                        .init(color: Color(red: 0.008, green: 0.008, blue: 0.014), location: 1.00)
-                    ],
-                    startPoint: .top, endPoint: .bottom
-                )
-            )
+            .background(Theme.bgGradient)
             .overlay(alignment: .top) {
                 Capsule()
-                    .fill(Color.white.opacity(0.25))
+                    .fill(Theme.inkSoft.opacity(0.35))
                     .frame(width: 42, height: 5)
                     .padding(.top, 8)
             }
             .clipShape(.rect(topLeadingRadius: 28, topTrailingRadius: 28))
             .overlay(
                 UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28)
-                    .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                    .stroke(Theme.hairline, lineWidth: 1)
             )
-            .shadow(color: .black.opacity(0.45), radius: 24, y: -6)
+            .shadow(color: .black.opacity(0.25), radius: 24, y: -6)
         }
         .ignoresSafeArea(.container, edges: .bottom)
-        .background(Color.black.opacity(0.55).ignoresSafeArea().onTapGesture {
+        .background(Color.black.opacity(0.35).ignoresSafeArea().onTapGesture {
             withAnimation { isDescribing = false; descFocused = false }
         })
     }
