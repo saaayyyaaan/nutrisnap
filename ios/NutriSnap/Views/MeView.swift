@@ -349,9 +349,25 @@ struct MeView: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 22)
+                    .fill(
+                        LinearGradient(
+                            stops: [
+                                .init(color: .white.opacity(0.38), location: 0.0),
+                                .init(color: .white.opacity(0.08), location: 0.45),
+                                .init(color: .clear, location: 0.5),
+                                .init(color: .white.opacity(0.04), location: 1.0)
+                            ],
+                            startPoint: .top, endPoint: .bottom
+                        )
+                    )
+                    .blendMode(.plusLighter)
+                    .allowsHitTesting(false)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 22)
                     .stroke(
                         LinearGradient(
-                            colors: [Color(red: 1.0, green: 0.92, blue: 0.60), Color(red: 0.70, green: 0.45, blue: 0.10)],
+                            colors: [Color(red: 1.0, green: 0.95, blue: 0.70), Color(red: 0.70, green: 0.45, blue: 0.10)],
                             startPoint: .topLeading, endPoint: .bottomTrailing
                         ),
                         lineWidth: 1.2
@@ -419,9 +435,25 @@ struct MeView: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 22)
+                        .fill(
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .white.opacity(0.42), location: 0.0),
+                                    .init(color: .white.opacity(0.10), location: 0.45),
+                                    .init(color: .clear, location: 0.5),
+                                    .init(color: .white.opacity(0.05), location: 1.0)
+                                ],
+                                startPoint: .top, endPoint: .bottom
+                            )
+                        )
+                        .blendMode(.plusLighter)
+                        .allowsHitTesting(false)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22)
                         .stroke(
                             LinearGradient(
-                                colors: [Color(red: 1.0, green: 0.92, blue: 0.60), Color(red: 0.70, green: 0.45, blue: 0.10)],
+                                colors: [Color(red: 1.0, green: 0.95, blue: 0.70), Color(red: 0.70, green: 0.45, blue: 0.10)],
                                 startPoint: .topLeading, endPoint: .bottomTrailing
                             ),
                             lineWidth: 1.2
