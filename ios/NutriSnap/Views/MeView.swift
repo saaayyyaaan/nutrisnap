@@ -239,7 +239,7 @@ struct MeView: View {
             .buttonStyle(.plain)
             .padding(.bottom, 6)
         }
-        .glossyCard(cornerRadius: 22)
+        .plainWhiteCard(cornerRadius: 22)
     }
 
     // MARK: Danger Zone
@@ -289,7 +289,7 @@ struct MeView: View {
             .buttonStyle(.plain)
             .padding(.bottom, 10)
         }
-        .glossyCard(cornerRadius: 22)
+        .plainWhiteCard(cornerRadius: 22)
     }
 
     // MARK: Premium Card
@@ -303,8 +303,8 @@ struct MeView: View {
                         .fill(
                             LinearGradient(
                                 colors: [
-                                    Color(red: 1.00, green: 0.92, blue: 0.60),
-                                    Color(red: 0.90, green: 0.55, blue: 0.10)
+                                    Color(red: 1.00, green: 0.94, blue: 0.68),
+                                    Color(red: 0.96, green: 0.76, blue: 0.28)
                                 ],
                                 startPoint: .topLeading, endPoint: .bottomTrailing
                             )
@@ -312,36 +312,36 @@ struct MeView: View {
                         .frame(width: 46, height: 46)
                     Image(systemName: "crown.fill")
                         .font(AppFont.body(19, weight: .bold))
-                        .foregroundStyle(Color(red: 0.22, green: 0.13, blue: 0.02))
+                        .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04))
                 }
-                .shadow(color: Color(red: 1.0, green: 0.70, blue: 0.20).opacity(0.45), radius: 12, y: 4)
+                .shadow(color: Color(red: 1.0, green: 0.78, blue: 0.30).opacity(0.55), radius: 14, y: 4)
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
                         Text("Premium active")
                             .font(AppFont.body(16, weight: .bold))
-                            .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02))
+                            .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04))
                         Text("PRO")
                             .font(AppFont.body(9, weight: .heavy))
-                            .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02))
+                            .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04))
                             .padding(.horizontal, 6).padding(.vertical, 2)
-                            .background(Color(red: 1.0, green: 0.94, blue: 0.70), in: .capsule)
+                            .background(Color.white.opacity(0.65), in: .capsule)
                     }
                     Text("Unlimited AI meal scans")
                         .font(AppFont.body(12, weight: .medium))
-                        .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02).opacity(0.8))
+                        .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04).opacity(0.85))
                 }
                 Spacer()
                 Image(systemName: "checkmark.seal.fill")
                     .font(AppFont.body(22, weight: .bold))
-                    .foregroundStyle(Color(red: 1.0, green: 0.94, blue: 0.70))
+                    .foregroundStyle(Color(red: 0.92, green: 0.68, blue: 0.18))
             }
             .padding(14)
             .background(
                 LinearGradient(
                     stops: [
-                        .init(color: Color(red: 0.62, green: 0.42, blue: 0.08), location: 0.0),
-                        .init(color: Color(red: 0.82, green: 0.58, blue: 0.12), location: 0.45),
-                        .init(color: Color(red: 0.48, green: 0.30, blue: 0.05), location: 1.0)
+                        .init(color: Color(red: 1.000, green: 0.985, blue: 0.900), location: 0.0),
+                        .init(color: Color(red: 0.998, green: 0.920, blue: 0.720), location: 0.5),
+                        .init(color: Color(red: 0.985, green: 0.850, blue: 0.540), location: 1.0)
                     ],
                     startPoint: .topLeading, endPoint: .bottomTrailing
                 ),
@@ -349,31 +349,15 @@ struct MeView: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 22)
-                    .fill(
-                        LinearGradient(
-                            stops: [
-                                .init(color: .white.opacity(0.38), location: 0.0),
-                                .init(color: .white.opacity(0.08), location: 0.45),
-                                .init(color: .clear, location: 0.5),
-                                .init(color: .white.opacity(0.04), location: 1.0)
-                            ],
-                            startPoint: .top, endPoint: .bottom
-                        )
-                    )
-                    .blendMode(.plusLighter)
-                    .allowsHitTesting(false)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 22)
                     .stroke(
                         LinearGradient(
-                            colors: [Color(red: 1.0, green: 0.95, blue: 0.70), Color(red: 0.70, green: 0.45, blue: 0.10)],
+                            colors: [Color(red: 1.0, green: 0.96, blue: 0.78), Color(red: 0.92, green: 0.72, blue: 0.28)],
                             startPoint: .topLeading, endPoint: .bottomTrailing
                         ),
                         lineWidth: 1.2
                     )
             )
-            .shadow(color: Color(red: 0.95, green: 0.65, blue: 0.15).opacity(0.35), radius: 20, y: 8)
+            .shadow(color: Color(red: 1.0, green: 0.80, blue: 0.30).opacity(0.50), radius: 24, y: 6)
         } else {
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -384,37 +368,38 @@ struct MeView: View {
                         Circle()
                             .fill(
                                 LinearGradient(
-                                    colors: [Color(red: 1.0, green: 0.90, blue: 0.55), Color(red: 0.85, green: 0.55, blue: 0.10)],
+                                    colors: [Color(red: 1.00, green: 0.94, blue: 0.68), Color(red: 0.96, green: 0.76, blue: 0.28)],
                                     startPoint: .topLeading, endPoint: .bottomTrailing
                                 )
                             )
                             .frame(width: 48, height: 48)
                         Image(systemName: "sparkles")
                             .font(AppFont.heading(20, weight: .bold))
-                            .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02))
+                            .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04))
                     }
+                    .shadow(color: Color(red: 1.0, green: 0.78, blue: 0.30).opacity(0.55), radius: 14, y: 4)
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 6) {
                             Text("Go Premium")
                                 .font(AppFont.body(17, weight: .bold))
-                                .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02))
+                                .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04))
                             Text("PRO")
                                 .font(AppFont.body(9, weight: .heavy))
-                                .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02))
+                                .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04))
                                 .padding(.horizontal, 6).padding(.vertical, 2)
-                                .background(Color(red: 1.0, green: 0.92, blue: 0.60), in: .capsule)
+                                .background(Color.white.opacity(0.65), in: .capsule)
                         }
                         Text(scanStatusText)
                             .font(AppFont.body(13, weight: .medium))
-                            .foregroundStyle(Color(red: 0.25, green: 0.15, blue: 0.02).opacity(0.8))
+                            .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04).opacity(0.85))
                             .multilineTextAlignment(.leading)
                         HStack(spacing: 6) {
                             Text("Unlock unlimited scans")
                                 .font(AppFont.body(13, weight: .semibold))
-                                .foregroundStyle(Color(red: 0.35, green: 0.22, blue: 0.04))
+                                .foregroundStyle(Color(red: 0.42, green: 0.26, blue: 0.04))
                             Image(systemName: "arrow.right")
                                 .font(AppFont.body(11, weight: .bold))
-                                .foregroundStyle(Color(red: 0.35, green: 0.22, blue: 0.04))
+                                .foregroundStyle(Color(red: 0.42, green: 0.26, blue: 0.04))
                         }
                         .padding(.top, 2)
                     }
@@ -425,9 +410,9 @@ struct MeView: View {
                 .background(
                     LinearGradient(
                         stops: [
-                            .init(color: Color(red: 0.62, green: 0.42, blue: 0.08), location: 0.0),
-                            .init(color: Color(red: 0.82, green: 0.58, blue: 0.12), location: 0.45),
-                            .init(color: Color(red: 0.48, green: 0.30, blue: 0.05), location: 1.0)
+                            .init(color: Color(red: 1.000, green: 0.985, blue: 0.900), location: 0.0),
+                            .init(color: Color(red: 0.998, green: 0.920, blue: 0.720), location: 0.5),
+                            .init(color: Color(red: 0.985, green: 0.850, blue: 0.540), location: 1.0)
                         ],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     ),
@@ -435,31 +420,15 @@ struct MeView: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 22)
-                        .fill(
-                            LinearGradient(
-                                stops: [
-                                    .init(color: .white.opacity(0.42), location: 0.0),
-                                    .init(color: .white.opacity(0.10), location: 0.45),
-                                    .init(color: .clear, location: 0.5),
-                                    .init(color: .white.opacity(0.05), location: 1.0)
-                                ],
-                                startPoint: .top, endPoint: .bottom
-                            )
-                        )
-                        .blendMode(.plusLighter)
-                        .allowsHitTesting(false)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 22)
                         .stroke(
                             LinearGradient(
-                                colors: [Color(red: 1.0, green: 0.95, blue: 0.70), Color(red: 0.70, green: 0.45, blue: 0.10)],
+                                colors: [Color(red: 1.0, green: 0.96, blue: 0.78), Color(red: 0.92, green: 0.72, blue: 0.28)],
                                 startPoint: .topLeading, endPoint: .bottomTrailing
                             ),
                             lineWidth: 1.2
                         )
                 )
-                .shadow(color: Color(red: 0.95, green: 0.65, blue: 0.15).opacity(0.35), radius: 22, y: 10)
+                .shadow(color: Color(red: 1.0, green: 0.80, blue: 0.30).opacity(0.55), radius: 26, y: 8)
             }
             .buttonStyle(.plain)
         }
@@ -731,7 +700,7 @@ struct MeView: View {
             }
         }
         .padding(16)
-        .glossyCard(cornerRadius: 22)
+        .plainWhiteCard(cornerRadius: 22)
     }
 
     @ViewBuilder
@@ -898,7 +867,7 @@ struct MeView: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glossyCard(cornerRadius: 22)
+        .plainWhiteCard(cornerRadius: 22)
     }
 
     private func macroRow(label: String, unit: String, value: Double, goal: Double,
@@ -995,7 +964,7 @@ struct MeView: View {
                 .padding(.horizontal, 18)
                 .padding(.vertical, 14)
         }
-        .glossyCard(cornerRadius: 22)
+        .plainWhiteCard(cornerRadius: 22)
     }
 
     private var aboutCard: some View {
@@ -1023,7 +992,7 @@ struct MeView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
         }
-        .glossyCard(cornerRadius: 22)
+        .plainWhiteCard(cornerRadius: 22)
     }
 
     private func linkRow(url: URL, icon: String, tint: Color, title: String, subtitle: String) -> some View {

@@ -14,17 +14,11 @@ enum Theme {
     static let cardElevated = Color(red: 0.975, green: 0.968, blue: 0.955)
     static let hairline = Color.black.opacity(0.06)
 
-    // ——— White + silver gradient light theme ———
-    // Screen background — bright white → soft silver sweep
+    // ——— Pure white screen background ———
     static let bgGradient = LinearGradient(
-        stops: [
-            .init(color: Color(red: 1.000, green: 1.000, blue: 1.000), location: 0.00),
-            .init(color: Color(red: 0.965, green: 0.968, blue: 0.975), location: 0.40),
-            .init(color: Color(red: 0.905, green: 0.912, blue: 0.925), location: 0.78),
-            .init(color: Color(red: 0.880, green: 0.888, blue: 0.905), location: 1.00)
-        ],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
+        colors: [Color.white, Color.white],
+        startPoint: .top,
+        endPoint: .bottom
     )
 
     // Card surface gradient — soft white → off-white
@@ -179,6 +173,17 @@ extension View {
             .shadow(color: Color.black.opacity(shadowOpacity), radius: shadowRadius, y: 4)
     }
 
+    /// Plain white card: soft white gradient, hairline border, gentle shadow — NO glossy highlights.
+    func plainWhiteCard(cornerRadius: CGFloat = 22) -> some View {
+        self
+            .background(Theme.cardGradient, in: .rect(cornerRadius: cornerRadius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .stroke(Theme.hairline, lineWidth: 1)
+            )
+            .shadow(color: Color.black.opacity(0.05), radius: 10, y: 4)
+    }
+
     func softCard(padding: CGFloat = 20) -> some View {
         self
             .padding(padding)
@@ -196,25 +201,9 @@ extension View {
     }
 }
 
-/// Ambient backdrop: soft radial highlights over the cream gradient for depth.
+/// Ambient backdrop: pure white background across all screens.
 struct AmbientBackdrop: View {
     var body: some View {
-        ZStack {
-            Theme.bgGradient.ignoresSafeArea()
-            RadialGradient(
-                colors: [Color.white.opacity(0.9), Color.clear],
-                center: .topLeading,
-                startRadius: 0, endRadius: 420
-            )
-            .blendMode(.plusLighter)
-            .ignoresSafeArea()
-            RadialGradient(
-                colors: [Color(red: 0.98, green: 0.92, blue: 0.86).opacity(0.55), Color.clear],
-                center: .bottomTrailing,
-                startRadius: 0, endRadius: 520
-            )
-            .blendMode(.normal)
-            .ignoresSafeArea()
-        }
+        Color.white.ignoresSafeArea()
     }
 }
