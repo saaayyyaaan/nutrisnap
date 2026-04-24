@@ -227,10 +227,8 @@ struct PaywallView: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .stroke(
-                        (isSelected && isAnnual)
-                            ? AnyShapeStyle(LinearGradient(colors: [Theme.goldGlossAccent.opacity(0.85), Color(red: 0.78, green: 0.58, blue: 0.18).opacity(0.65)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                            : (isSelected ? AnyShapeStyle(Theme.ink.opacity(0.55)) : AnyShapeStyle(Color.clear)),
-                        lineWidth: isSelected ? 1.8 : 0
+                        (isSelected && !isAnnual) ? AnyShapeStyle(Theme.ink.opacity(0.55)) : AnyShapeStyle(Color.clear),
+                        lineWidth: (isSelected && !isAnnual) ? 1.8 : 0
                     )
             )
         }
