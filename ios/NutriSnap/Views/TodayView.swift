@@ -311,8 +311,8 @@ struct TodayView: View {
                 .stroke(Color.white.opacity(0.45), lineWidth: 1)
                 .blur(radius: 0.5)
         )
-        .shadow(color: Theme.calorieOrange.opacity(0.28), radius: 20, y: 10)
-        .shadow(color: Color.black.opacity(0.08), radius: 6, y: 3)
+        .shadow(color: Color.black.opacity(0.08), radius: 10, y: 5)
+        .shadow(color: Color.black.opacity(0.05), radius: 3, y: 1)
     }
 
     // MARK: - Macro mini-card (colorful)
@@ -390,7 +390,8 @@ struct TodayView: View {
                 .stroke(Color.white.opacity(0.24), lineWidth: 1)
                 .blur(radius: 0.4)
         )
-        .shadow(color: Color.black.opacity(0.09), radius: 10, y: 4)
+        .shadow(color: Color.black.opacity(0.07), radius: 6, y: 3)
+        .shadow(color: Color.black.opacity(0.04), radius: 2, y: 1)
     }
 
     // MARK: - Insight
