@@ -80,6 +80,7 @@ struct TodayView: View {
         .background(AmbientBackdrop())
         .sheet(item: $selectedMeal) { meal in
             MealDetailView(meal: meal).environment(store)
+                .presentationBackground(Color.white)
         }
     }
 

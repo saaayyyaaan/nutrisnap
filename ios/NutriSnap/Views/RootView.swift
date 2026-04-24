@@ -87,9 +87,11 @@ struct MainTabView: View {
             )
             .environment(store)
             .environment(storeVM)
+            .presentationBackground(Color.white)
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView(store: storeVM, triggeredByLimit: paywallTriggeredByLimit)
+                .presentationBackground(Color.white)
         }
     }
 

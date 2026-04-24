@@ -111,18 +111,22 @@ struct MeView: View {
         .background(AmbientBackdrop())
         .sheet(isPresented: $showEditGoals) {
             EditGoalsView().environment(store)
+                .presentationBackground(Color.white)
         }
         .sheet(isPresented: $showLogWeight) {
             LogWeightSheet().environment(store)
                 .presentationDetents([.height(320)])
                 .presentationDragIndicator(.visible)
+                .presentationBackground(Color.white)
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView(store: storeVM, triggeredByLimit: false)
+                .presentationBackground(Color.white)
         }
         .sheet(isPresented: $showShareSheet) {
             ShareSheet(items: [shareMessage, Self.appStoreURL])
                 .presentationDetents([.medium, .large])
+                .presentationBackground(Color.white)
         }
         .alert("Delete all account data?", isPresented: $showDeleteConfirm) {
             Button("Cancel", role: .cancel) {}

@@ -22,6 +22,7 @@ struct CalendarHistoryView: View {
         .background(AmbientBackdrop())
         .sheet(item: $selectedMeal) { m in
             MealDetailView(meal: m).environment(store)
+                .presentationBackground(Color.white)
         }
     }
 
