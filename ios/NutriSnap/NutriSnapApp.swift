@@ -32,7 +32,7 @@ struct NutriSnapApp: App {
         WindowGroup {
             RootView()
                 .tint(Theme.accent)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
                 .environment(storeVM)
         }
         .modelContainer(sharedModelContainer)
