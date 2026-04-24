@@ -119,12 +119,13 @@ struct PaywallView: View {
     private func prop(icon: String, title: String, subtitle: String) -> some View {
         HStack(alignment: .top, spacing: 14) {
             ZStack {
-                Circle().fill(Theme.premiumGold.opacity(0.15))
+                Circle().fill(Theme.whiteGradient)
                 Image(systemName: icon)
                     .font(AppFont.body(16, weight: .bold))
-                    .foregroundStyle(Theme.premiumGold)
+                    .foregroundStyle(Theme.cream)
             }
             .frame(width: 42, height: 42)
+            .shadow(color: Color.black.opacity(0.18), radius: 6, y: 3)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
@@ -177,12 +178,12 @@ struct PaywallView: View {
                     Circle()
                         .stroke(isSelected ? Color.clear : Color.black.opacity(0.25), lineWidth: 2)
                         .background(
-                            Circle().fill(isSelected ? Theme.premiumGold : Color.clear)
+                            Circle().fill(isSelected ? AnyShapeStyle(Theme.whiteGradient) : AnyShapeStyle(Color.clear))
                         )
                     if isSelected {
                         Image(systemName: "checkmark")
                             .font(AppFont.body(11, weight: .heavy))
-                            .foregroundStyle(Color.white)
+                            .foregroundStyle(Theme.cream)
                     }
                 }
                 .frame(width: 24, height: 24)
@@ -195,9 +196,9 @@ struct PaywallView: View {
                         if isAnnual {
                             Text("BEST VALUE")
                                 .font(AppFont.body(9, weight: .heavy))
-                                .foregroundStyle(Color.white)
+                                .foregroundStyle(Theme.cream)
                                 .padding(.horizontal, 7).padding(.vertical, 3)
-                                .background(Theme.premiumGold, in: .capsule)
+                                .background(Theme.whiteGradient, in: .capsule)
                         }
                     }
                     Text(planSubtitle(plan))
@@ -217,14 +218,14 @@ struct PaywallView: View {
             .padding(.horizontal, 16).padding(.vertical, 16)
             .glossyCard(
                 cornerRadius: 22,
-                accent: isSelected ? Theme.premiumGold : Theme.silverGlossAccent,
-                highlightOpacity: isSelected ? 0.35 : 0.28,
-                shadowOpacity: isSelected ? 0.10 : 0.06,
+                accent: isSelected ? Theme.ink : Theme.silverGlossAccent,
+                highlightOpacity: isSelected ? 0.32 : 0.28,
+                shadowOpacity: isSelected ? 0.12 : 0.06,
                 shadowRadius: isSelected ? 14 : 8
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(isSelected ? Theme.premiumGold.opacity(0.55) : Color.clear,
+                    .stroke(isSelected ? Theme.ink.opacity(0.55) : Color.clear,
                             lineWidth: isSelected ? 1.5 : 0)
             )
         }
@@ -270,12 +271,29 @@ struct PaywallView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 58)
-                .background(
-                    LinearGradient(colors: [Theme.premiumGold, Theme.premiumAmber],
-                                   startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: .capsule
+                .background(Theme.whiteGradient, in: .capsule)
+                .overlay(
+                    Capsule()
+                        .stroke(
+                            LinearGradient(
+                                colors: [Color.white.opacity(0.22), Color.white.opacity(0.04)],
+                                startPoint: .top, endPoint: .bottom
+                            ),
+                            lineWidth: 1
+                        )
                 )
-                .shadow(color: Theme.premiumAmber.opacity(0.35), radius: 16, y: 8)
+                .overlay(
+                    Capsule()
+                        .fill(
+                            LinearGradient(
+                                colors: [Color.white.opacity(0.18), Color.clear],
+                                startPoint: .top, endPoint: .center
+                            )
+                        )
+                        .blendMode(.plusLighter)
+                        .allowsHitTesting(false)
+                )
+                .shadow(color: Color.black.opacity(0.28), radius: 16, y: 8)
                 .opacity(selected == nil ? 0.5 : 1)
             }
             .disabled(selected == nil || store.isPurchasing)
@@ -378,9 +396,9 @@ struct PaywallView: View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: icon)
                 .font(AppFont.body(12, weight: .bold))
-                .foregroundStyle(Theme.premiumGold)
+                .foregroundStyle(Theme.cream)
                 .frame(width: 22, height: 22)
-                .background(Theme.premiumGold.opacity(0.15), in: .circle)
+                .background(Theme.whiteGradient, in: .circle)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(AppFont.body(13, weight: .bold))
