@@ -141,10 +141,11 @@ struct MealCameraView: View {
                                 .fill(Theme.whiteGradient)
                             Image(systemName: "text.bubble.fill")
                                 .font(AppFont.body(14, weight: .bold))
-                                .foregroundStyle(.black)
+                                .foregroundStyle(Theme.cream)
                         }
                         .frame(width: 34, height: 34)
-                        .overlay(Circle().stroke(Color.white.opacity(0.12), lineWidth: 1))
+                        .overlay(Circle().stroke(Color.white.opacity(0.18), lineWidth: 1))
+                        .shadow(color: Color.black.opacity(0.18), radius: 8, y: 3)
                         Text("Describe your meal")
                             .font(AppFont.body(17, weight: .bold))
                             .foregroundStyle(Theme.ink)

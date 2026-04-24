@@ -249,13 +249,8 @@ struct TodayView: View {
                     startPoint: .topLeading, endPoint: .bottomTrailing
                 )
                 RadialGradient(
-                    colors: [Color.white.opacity(0.75), .clear],
+                    colors: [Color.white.opacity(0.55), .clear],
                     center: .topLeading, startRadius: 0, endRadius: 220
-                )
-                .blendMode(.plusLighter)
-                RadialGradient(
-                    colors: [Theme.calorieOrange.opacity(0.28), .clear],
-                    center: .bottomTrailing, startRadius: 0, endRadius: 260
                 )
             }
             .clipShape(.rect(cornerRadius: 24, style: .continuous))
@@ -264,14 +259,13 @@ struct TodayView: View {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(
                     LinearGradient(
-                        colors: [Color.white.opacity(0.9), Theme.calorieOrange.opacity(0.35)],
+                        colors: [Color.white.opacity(0.8), Theme.calorieOrange.opacity(0.18)],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     ),
                     lineWidth: 1
                 )
         )
-        .shadow(color: Theme.calorieOrange.opacity(0.28), radius: 22, y: 10)
-        .shadow(color: Color.black.opacity(0.06), radius: 4, y: 2)
+        .shadow(color: Color.black.opacity(0.05), radius: 10, y: 4)
     }
 
     // MARK: - Macro mini-card (colorful)
@@ -321,13 +315,8 @@ struct TodayView: View {
             ZStack {
                 bg
                 RadialGradient(
-                    colors: [Color.white.opacity(0.85), .clear],
+                    colors: [Color.white.opacity(0.6), .clear],
                     center: .topLeading, startRadius: 0, endRadius: 140
-                )
-                .blendMode(.plusLighter)
-                RadialGradient(
-                    colors: [accent.opacity(0.22), .clear],
-                    center: .bottomTrailing, startRadius: 0, endRadius: 160
                 )
             }
             .clipShape(.rect(cornerRadius: 20, style: .continuous))
@@ -336,14 +325,13 @@ struct TodayView: View {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .stroke(
                     LinearGradient(
-                        colors: [Color.white.opacity(0.9), accent.opacity(0.38)],
+                        colors: [Color.white.opacity(0.8), accent.opacity(0.18)],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     ),
                     lineWidth: 1
                 )
         )
-        .shadow(color: accent.opacity(0.22), radius: 14, y: 8)
-        .shadow(color: Color.black.opacity(0.04), radius: 3, y: 1)
+        .shadow(color: Color.black.opacity(0.05), radius: 8, y: 3)
     }
 
     // MARK: - Insight
@@ -581,7 +569,7 @@ struct MealCard: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 16)
                     .fill(
-                        LinearGradient(colors: [accent.opacity(0.22), accent.opacity(0.06)],
+                        LinearGradient(colors: [accent.opacity(0.18), accent.opacity(0.04)],
                                        startPoint: .topLeading, endPoint: .bottomTrailing)
                     )
                 if let data = meal.imageData, let ui = UIImage(data: data) {
@@ -595,7 +583,7 @@ struct MealCard: View {
             }
             .frame(width: 68, height: 68)
             .clipShape(.rect(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).stroke(accent.opacity(0.30), lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(accent.opacity(0.22), lineWidth: 1))
 
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
@@ -616,29 +604,50 @@ struct MealCard: View {
                         .font(AppFont.body(13, weight: .semibold))
                         .foregroundStyle(Theme.ink)
                 }
-                HStack(spacing: 10) {
-                    macroTag(color: Theme.proteinPurple, value: "\(Int(meal.protein))g")
-                    macroTag(color: Theme.carbBlue, value: "\(Int(meal.carbs))g")
-                    macroTag(color: Theme.fatGreen, value: "\(Int(meal.fat))g")
+                HStack(spacing: 8) {
+                    macroTag(label: "P", color: Theme.proteinPurple, value: "\(Int(meal.protein))g")
+                    macroTag(label: "C", color: Theme.carbBlue, value: "\(Int(meal.carbs))g")
+                    macroTag(label: "F", color: Theme.fatGreen, value: "\(Int(meal.fat))g")
                 }
             }
         }
         .padding(12)
         .background(
-            LinearGradient(colors: [start, end], startPoint: .topLeading, endPoint: .bottomTrailing),
-            in: .rect(cornerRadius: 20)
+            ZStack {
+                LinearGradient(colors: [start, end], startPoint: .topLeading, endPoint: .bottomTrailing)
+                RadialGradient(
+                    colors: [Color.white.opacity(0.55), .clear],
+                    center: .topLeading, startRadius: 0, endRadius: 180
+                )
+            }
+            .clipShape(.rect(cornerRadius: 20, style: .continuous))
         )
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(accent.opacity(0.18), lineWidth: 1))
-        .shadow(color: accent.opacity(0.12), radius: 12, y: 6)
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .stroke(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.75), accent.opacity(0.18)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+        )
+        .shadow(color: Color.black.opacity(0.05), radius: 8, y: 3)
     }
 
-    private func macroTag(color: Color, value: String) -> some View {
-        HStack(spacing: 3) {
-            Circle().fill(color).frame(width: 6, height: 6)
+    private func macroTag(label: String, color: Color, value: String) -> some View {
+        HStack(spacing: 4) {
+            Text(label)
+                .font(AppFont.body(10, weight: .heavy))
+                .foregroundStyle(color)
             Text(value)
                 .font(AppFont.body(11, weight: .semibold))
                 .foregroundStyle(Theme.ink.opacity(0.85))
         }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(Color.white.opacity(0.55), in: .capsule)
+        .overlay(Capsule().stroke(color.opacity(0.18), lineWidth: 1))
     }
 }
 
