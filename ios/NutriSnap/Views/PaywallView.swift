@@ -11,7 +11,7 @@ struct PaywallView: View {
 
     private var ink: Color { Theme.ink }
     private var inkSoft: Color { Theme.inkSoft }
-    private var bg: Color { Theme.cream }
+    private var bg: Color { .white }
 
     var body: some View {
         ZStack {

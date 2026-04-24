@@ -1209,7 +1209,7 @@ struct LogWeightSheet: View {
         }
         .presentationDetents([.height(360)])
         .presentationDragIndicator(.visible)
-        .presentationBackground(Theme.cream)
+        .presentationBackground(Color.white)
         .onAppear { weight = store.profile.currentWeight }
     }
 }
