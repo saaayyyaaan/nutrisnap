@@ -226,20 +226,48 @@ struct TodayView: View {
             Spacer()
             ZStack {
                 Circle()
-                    .stroke(Color.black.opacity(0.06), lineWidth: 8)
+                    .fill(
+                        RadialGradient(
+                            colors: [Color.white.opacity(0.55), Color.white.opacity(0.0)],
+                            center: .init(x: 0.3, y: 0.25), startRadius: 0, endRadius: 60
+                        )
+                    )
                 Circle()
-                    .trim(from: 0, to: pct)
+                    .stroke(Color.black.opacity(0.08), lineWidth: 9)
+                Circle()
+                    .trim(from: 0, to: max(pct, 0.001))
                     .stroke(
-                        LinearGradient(colors: [Theme.premiumGold, Theme.calorieOrange],
-                                       startPoint: .top, endPoint: .bottom),
-                        style: StrokeStyle(lineWidth: 8, lineCap: .round)
+                        AngularGradient(
+                            colors: [Theme.premiumGold, Theme.calorieOrange, Color(red: 0.98, green: 0.35, blue: 0.15), Theme.premiumGold],
+                            center: .center
+                        ),
+                        style: StrokeStyle(lineWidth: 9, lineCap: .round)
                     )
                     .rotationEffect(.degrees(-90))
+                    .shadow(color: Theme.calorieOrange.opacity(0.55), radius: 6, y: 0)
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.95), Color.white.opacity(0.75)],
+                            startPoint: .topLeading, endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 52, height: 52)
+                    .overlay(
+                        Circle().stroke(Color.white.opacity(0.9), lineWidth: 1)
+                    )
+                    .shadow(color: Theme.calorieOrange.opacity(0.35), radius: 8, y: 3)
                 Image(systemName: "flame.fill")
-                    .font(AppFont.heading(22, weight: .bold))
-                    .foregroundStyle(Theme.premiumAmber)
+                    .font(AppFont.heading(24, weight: .bold))
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: [Theme.calorieOrange, Color(red: 0.96, green: 0.30, blue: 0.10)],
+                            startPoint: .top, endPoint: .bottom
+                        )
+                    )
+                    .shadow(color: Theme.calorieOrange.opacity(0.5), radius: 4, y: 1)
             }
-            .frame(width: 76, height: 76)
+            .frame(width: 82, height: 82)
         }
         .padding(18)
         .background(
@@ -249,13 +277,18 @@ struct TodayView: View {
                     startPoint: .topLeading, endPoint: .bottomTrailing
                 )
                 LinearGradient(
-                    colors: [Color.white.opacity(0.32), Color.white.opacity(0.0), Color.black.opacity(0.08)],
+                    colors: [Color.white.opacity(0.42), Color.white.opacity(0.0), Color.black.opacity(0.10)],
                     startPoint: .top, endPoint: .bottom
                 )
                 .blendMode(.plusLighter)
                 RadialGradient(
-                    colors: [Color.white.opacity(0.45), .clear],
-                    center: .init(x: 0.15, y: 0.1), startRadius: 0, endRadius: 180
+                    colors: [Color.white.opacity(0.55), .clear],
+                    center: .init(x: 0.15, y: 0.1), startRadius: 0, endRadius: 220
+                )
+                .blendMode(.plusLighter)
+                RadialGradient(
+                    colors: [Theme.calorieOrange.opacity(0.35), .clear],
+                    center: .init(x: 0.95, y: 0.9), startRadius: 0, endRadius: 220
                 )
                 .blendMode(.plusLighter)
             }
@@ -265,19 +298,20 @@ struct TodayView: View {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(
                     LinearGradient(
-                        colors: [Color.white.opacity(0.55), Theme.calorieOrange.opacity(0.22)],
+                        colors: [Color.white.opacity(0.85), Theme.calorieOrange.opacity(0.45)],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     ),
-                    lineWidth: 1
+                    lineWidth: 1.2
                 )
         )
         .overlay(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .trim(from: 0.0, to: 0.5)
-                .stroke(Color.white.opacity(0.28), lineWidth: 1)
+                .stroke(Color.white.opacity(0.45), lineWidth: 1)
                 .blur(radius: 0.5)
         )
-        .shadow(color: Color.black.opacity(0.10), radius: 14, y: 6)
+        .shadow(color: Theme.calorieOrange.opacity(0.28), radius: 20, y: 10)
+        .shadow(color: Color.black.opacity(0.08), radius: 6, y: 3)
     }
 
     // MARK: - Macro mini-card (colorful)

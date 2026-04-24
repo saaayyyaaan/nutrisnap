@@ -773,9 +773,14 @@ struct OnboardingView: View {
                         UINotificationFeedbackGenerator().notificationOccurred(.warning)
                     }
                 }
-                .signInWithAppleButtonStyle(.white)
+                .signInWithAppleButtonStyle(.black)
                 .frame(height: 56)
                 .clipShape(.capsule)
+                .overlay(
+                    Capsule().stroke(Color.white.opacity(0.18), lineWidth: 1)
+                )
+                .shadow(color: Color.black.opacity(0.35), radius: 14, y: 8)
+                .shadow(color: Color.black.opacity(0.18), radius: 3, y: 1)
 
                 Button {
                     UIImpactFeedbackGenerator(style: .soft).impactOccurred()
