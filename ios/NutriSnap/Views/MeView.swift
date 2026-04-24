@@ -189,9 +189,7 @@ struct MeView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.cardGradient, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
-        .shadow(color: Color.black.opacity(0.04), radius: 12, y: 6)
+        .glossyCard(cornerRadius: 22)
     }
 
     // MARK: App Actions (Share)
@@ -241,8 +239,7 @@ struct MeView: View {
             .buttonStyle(.plain)
             .padding(.bottom, 6)
         }
-        .background(Theme.card, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
+        .glossyCard(cornerRadius: 22)
     }
 
     // MARK: Danger Zone
@@ -292,8 +289,7 @@ struct MeView: View {
             .buttonStyle(.plain)
             .padding(.bottom, 10)
         }
-        .background(Theme.card, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
+        .glossyCard(cornerRadius: 22)
     }
 
     // MARK: Premium Card
@@ -566,9 +562,7 @@ struct MeView: View {
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.cardGradient, in: .rect(cornerRadius: 22))
-            .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
-            .shadow(color: Color.black.opacity(0.04), radius: 12, y: 6)
+            .glossyCard(cornerRadius: 22)
         }
         .buttonStyle(.plain)
     }
@@ -705,8 +699,7 @@ struct MeView: View {
             }
         }
         .padding(16)
-        .background(Theme.card, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
+        .glossyCard(cornerRadius: 22)
     }
 
     @ViewBuilder
@@ -873,8 +866,7 @@ struct MeView: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
+        .glossyCard(cornerRadius: 22)
     }
 
     private func macroRow(label: String, unit: String, value: Double, goal: Double,
@@ -971,8 +963,7 @@ struct MeView: View {
                 .padding(.horizontal, 18)
                 .padding(.vertical, 14)
         }
-        .background(Theme.card, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
+        .glossyCard(cornerRadius: 22)
     }
 
     private var aboutCard: some View {
@@ -1000,8 +991,7 @@ struct MeView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
         }
-        .background(Theme.card, in: .rect(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.hairline, lineWidth: 1))
+        .glossyCard(cornerRadius: 22)
     }
 
     private func linkRow(url: URL, icon: String, tint: Color, title: String, subtitle: String) -> some View {

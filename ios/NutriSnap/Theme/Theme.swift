@@ -97,9 +97,77 @@ enum Theme {
 
     static let summaryBg = Color(red: 0.96, green: 0.92, blue: 1.00)
     static let mealBg = Color(red: 0.92, green: 0.95, blue: 1.00)
+
+    // ——— Silver / pearl gloss gradient (matches nutrition card sheen) ———
+    static let silverGlossGradient = LinearGradient(
+        colors: [
+            Color(red: 0.988, green: 0.990, blue: 0.996),
+            Color(red: 0.905, green: 0.912, blue: 0.928),
+            Color(red: 0.860, green: 0.870, blue: 0.892)
+        ],
+        startPoint: .topLeading, endPoint: .bottomTrailing
+    )
+    static let silverGlossAccent = Color(red: 0.52, green: 0.56, blue: 0.66)
+
+    // Warm pearl variant — a touch of cream warmth, still neutral
+    static let pearlGlossGradient = LinearGradient(
+        colors: [
+            Color(red: 0.995, green: 0.992, blue: 0.985),
+            Color(red: 0.930, green: 0.928, blue: 0.928),
+            Color(red: 0.880, green: 0.878, blue: 0.882)
+        ],
+        startPoint: .topLeading, endPoint: .bottomTrailing
+    )
 }
 
+/// Glossy pearl/silver card background — matches the nutrition macro card sheen
+/// Use `.background(Theme.glossy(...), in: .rect(...))` is not possible, so use
+/// the `.glossyCard(...)` modifier instead.
 extension View {
+    /// Apply the nutrition-style glossy gradient as the background of this view.
+    /// Mirrors the sheen used on BigMacro cards (highlight + radial glint + stroke).
+    func glossyCard(
+        cornerRadius: CGFloat = 22,
+        gradient: LinearGradient = Theme.silverGlossGradient,
+        accent: Color = Theme.silverGlossAccent,
+        highlightOpacity: Double = 0.30,
+        shadowOpacity: Double = 0.08,
+        shadowRadius: CGFloat = 10
+    ) -> some View {
+        self
+            .background(
+                ZStack {
+                    gradient
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(highlightOpacity),
+                            Color.white.opacity(0.0),
+                            Color.black.opacity(0.06)
+                        ],
+                        startPoint: .top, endPoint: .bottom
+                    )
+                    .blendMode(.plusLighter)
+                    RadialGradient(
+                        colors: [Color.white.opacity(highlightOpacity + 0.05), .clear],
+                        center: .init(x: 0.2, y: 0.1), startRadius: 0, endRadius: 160
+                    )
+                    .blendMode(.plusLighter)
+                }
+                .clipShape(.rect(cornerRadius: cornerRadius, style: .continuous))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .stroke(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.55), accent.opacity(0.22)],
+                            startPoint: .topLeading, endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 1
+                    )
+            )
+            .shadow(color: Color.black.opacity(shadowOpacity), radius: shadowRadius, y: 4)
+    }
+
     func softCard(padding: CGFloat = 20) -> some View {
         self
             .padding(padding)

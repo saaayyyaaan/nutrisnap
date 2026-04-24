@@ -172,7 +172,7 @@ struct AddMealView: View {
 
             VStack(spacing: 18) {
                 analyzingOrb
-                    .padding(.top, 8)
+                    .padding(.top, 14)
 
                 VStack(spacing: 6) {
                     Text("Crunching the numbers")
@@ -213,11 +213,7 @@ struct AddMealView: View {
             .padding(.vertical, 22)
             .padding(.horizontal, 18)
             .frame(maxWidth: .infinity)
-            .background(Theme.card, in: .rect(cornerRadius: 26))
-            .overlay(
-                RoundedRectangle(cornerRadius: 26)
-                    .stroke(Theme.hairline, lineWidth: 1)
-            )
+            .glossyCard(cornerRadius: 26, highlightOpacity: 0.28, shadowOpacity: 0.08, shadowRadius: 14)
         }
         .onAppear {
             withAnimation(.linear(duration: 4).repeatForever(autoreverses: false)) {
@@ -241,13 +237,13 @@ struct AddMealView: View {
 
     private var analyzingOrb: some View {
         ZStack {
-            // outer soft glow — warm gold halo
+            // outer soft glow — silver pearl halo
             Circle()
                 .fill(
                     RadialGradient(
                         colors: [
-                            Color(red: 1.0, green: 0.80, blue: 0.35).opacity(0.35),
-                            Color(red: 1.0, green: 0.80, blue: 0.35).opacity(0.0)
+                            Color(red: 0.72, green: 0.76, blue: 0.86).opacity(0.32),
+                            Color(red: 0.72, green: 0.76, blue: 0.86).opacity(0.0)
                         ],
                         center: .center, startRadius: 8, endRadius: 90
                     )
@@ -255,22 +251,48 @@ struct AddMealView: View {
                 .frame(width: 170, height: 170)
                 .scaleEffect(sparkPulse ? 1.08 : 0.92)
 
+            // pearl disc with gloss sheen
             Circle()
-                .fill(Theme.cardElevated)
+                .fill(Theme.silverGlossGradient)
                 .frame(width: 130, height: 130)
                 .overlay(
-                    Circle().stroke(Theme.hairline, lineWidth: 1)
+                    Circle().fill(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.35), Color.white.opacity(0.0), Color.black.opacity(0.06)],
+                            startPoint: .top, endPoint: .bottom
+                        )
+                    )
+                    .blendMode(.plusLighter)
                 )
+                .overlay(
+                    Circle().fill(
+                        RadialGradient(
+                            colors: [Color.white.opacity(0.40), .clear],
+                            center: .init(x: 0.25, y: 0.15), startRadius: 0, endRadius: 80
+                        )
+                    )
+                    .blendMode(.plusLighter)
+                )
+                .overlay(
+                    Circle().stroke(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.55), Theme.silverGlossAccent.opacity(0.25)],
+                            startPoint: .topLeading, endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 1
+                    )
+                )
+                .shadow(color: Color.black.opacity(0.08), radius: 10, y: 4)
 
-            // orbiting ring — premium gold gradient
+            // orbiting ring — silver gradient
             Circle()
                 .trim(from: 0, to: 0.72)
                 .stroke(
                     AngularGradient(
                         colors: [
-                            Color(red: 1.0, green: 0.92, blue: 0.60),
-                            Color(red: 0.95, green: 0.65, blue: 0.15),
-                            Color(red: 1.0, green: 0.92, blue: 0.60).opacity(0.2)
+                            Color(red: 0.95, green: 0.96, blue: 0.99),
+                            Color(red: 0.55, green: 0.58, blue: 0.66),
+                            Color(red: 0.95, green: 0.96, blue: 0.99).opacity(0.2)
                         ],
                         center: .center
                     ),
@@ -281,27 +303,38 @@ struct AddMealView: View {
 
             // orbiting dot
             Circle()
-                .fill(Color(red: 1.0, green: 0.92, blue: 0.60))
+                .fill(Color(red: 0.95, green: 0.96, blue: 0.99))
                 .frame(width: 10, height: 10)
-                .shadow(color: Color(red: 1.0, green: 0.80, blue: 0.35).opacity(0.8), radius: 6)
+                .shadow(color: Theme.silverGlossAccent.opacity(0.7), radius: 6)
                 .offset(y: -48)
                 .rotationEffect(.degrees(orbitAngle))
 
-            // center sparkle
+            // center sparkle — glossy pearl
             ZStack {
+                Circle().fill(Theme.silverGlossGradient)
                 Circle().fill(
                     LinearGradient(
-                        colors: [Color(red: 1.0, green: 0.88, blue: 0.55), Color(red: 0.90, green: 0.55, blue: 0.10)],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
+                        colors: [Color.white.opacity(0.45), Color.white.opacity(0.0), Color.black.opacity(0.08)],
+                        startPoint: .top, endPoint: .bottom
                     )
                 )
+                .blendMode(.plusLighter)
                 Image(systemName: "sparkles")
                     .font(AppFont.heading(22, weight: .bold))
-                    .foregroundStyle(Color(red: 0.22, green: 0.13, blue: 0.02))
+                    .foregroundStyle(Theme.ink)
                     .symbolEffect(.variableColor.iterative.reversing)
             }
             .frame(width: 60, height: 60)
-            .shadow(color: Color(red: 1.0, green: 0.70, blue: 0.20).opacity(0.5), radius: 12, y: 4)
+            .overlay(
+                Circle().stroke(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.6), Theme.silverGlossAccent.opacity(0.3)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+            )
+            .shadow(color: Color.black.opacity(0.12), radius: 10, y: 4)
             .scaleEffect(sparkPulse ? 1.05 : 0.96)
         }
     }
@@ -724,7 +757,7 @@ struct AddMealView: View {
                         Text(r.insight).font(AppFont.body(14)).foregroundStyle(Theme.ink)
                     }
                     .padding(14)
-                    .background(Theme.summaryBg, in: .rect(cornerRadius: 16))
+                    .glossyCard(cornerRadius: 16, highlightOpacity: 0.25, shadowOpacity: 0.05, shadowRadius: 6)
                 }
 
                 if !r.ingredients.isEmpty {

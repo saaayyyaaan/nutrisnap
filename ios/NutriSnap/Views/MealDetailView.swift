@@ -151,7 +151,7 @@ struct MealDetailView: View {
             Spacer(minLength: 0)
         }
         .padding(16)
-        .background(Theme.summaryBg, in: .rect(cornerRadius: 20))
+        .glossyCard(cornerRadius: 20, highlightOpacity: 0.25, shadowOpacity: 0.06, shadowRadius: 8)
     }
 
     private var microGrid: some View {

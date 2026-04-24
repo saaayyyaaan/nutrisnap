@@ -193,21 +193,14 @@ struct OnboardingView: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 14).padding(.vertical, 10)
-        .background(Theme.cardGradient, in: .rect(cornerRadius: 18))
+        .glossyCard(cornerRadius: 18, highlightOpacity: 0.28, shadowOpacity: 0.06, shadowRadius: 10)
         .overlay(
             RoundedRectangle(cornerRadius: 18)
                 .stroke(
-                    LinearGradient(
-                        colors: [
-                            Color(red: 1.00, green: 0.75, blue: 0.30).opacity(0.35),
-                            Theme.hairline
-                        ],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    ),
+                    Color(red: 1.00, green: 0.75, blue: 0.30).opacity(0.28),
                     lineWidth: 1
                 )
         )
-        .shadow(color: Color.black.opacity(0.04), radius: 10, y: 4)
     }
 
     @ViewBuilder
@@ -700,8 +693,7 @@ struct OnboardingView: View {
                 }
         }
         .padding(14)
-        .background(optionBg, in: .rect(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.black.opacity(0.10), lineWidth: 1))
+        .glossyCard(cornerRadius: 18, highlightOpacity: 0.24, shadowOpacity: 0.05, shadowRadius: 8)
     }
 
     private func recalcMacrosFromCalories() {
@@ -889,8 +881,7 @@ struct OnboardingView: View {
                 .tint(Theme.ink)
         }
         .padding(18)
-        .background(optionBg, in: .rect(cornerRadius: 20))
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.black.opacity(0.10), lineWidth: 1))
+        .glossyCard(cornerRadius: 20, highlightOpacity: 0.26, shadowOpacity: 0.06, shadowRadius: 10)
     }
 
     private var weightSummary: String {
@@ -944,6 +935,22 @@ struct OnboardingView: View {
     }
 }
 
+// MARK: - Select Row background modifier
+
+struct SelectRowBackground: ViewModifier {
+    let selected: Bool
+    func body(content: Content) -> some View {
+        if selected {
+            content
+                .background(Theme.whiteGradient, in: .rect(cornerRadius: 22, style: .continuous))
+                .shadow(color: Color.black.opacity(0.14), radius: 10, y: 4)
+        } else {
+            content
+                .glossyCard(cornerRadius: 22, highlightOpacity: 0.26, shadowOpacity: 0.04, shadowRadius: 8)
+        }
+    }
+}
+
 // MARK: - Select Row (Cal AI style option)
 
 struct SelectRow: View {
@@ -984,12 +991,7 @@ struct SelectRow: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(selected ? AnyShapeStyle(Theme.whiteGradient) : optionFill, in: .rect(cornerRadius: 22, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(selected ? Color.clear : Theme.hairline, lineWidth: 1)
-            )
-            .shadow(color: Color.black.opacity(selected ? 0.14 : 0.03), radius: selected ? 10 : 6, y: selected ? 4 : 2)
+            .modifier(SelectRowBackground(selected: selected))
             .animation(.spring(response: 0.35, dampingFraction: 0.8), value: selected)
         }
         .buttonStyle(.plain)

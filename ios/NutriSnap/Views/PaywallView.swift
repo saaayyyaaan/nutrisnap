@@ -215,14 +215,17 @@ struct PaywallView: View {
                 }
             }
             .padding(.horizontal, 16).padding(.vertical, 16)
-            .background(
-                (isSelected ? Theme.cardElevated : Theme.card),
-                in: .rect(cornerRadius: 22, style: .continuous)
+            .glossyCard(
+                cornerRadius: 22,
+                accent: isSelected ? Theme.premiumGold : Theme.silverGlossAccent,
+                highlightOpacity: isSelected ? 0.35 : 0.28,
+                shadowOpacity: isSelected ? 0.10 : 0.06,
+                shadowRadius: isSelected ? 14 : 8
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(isSelected ? Theme.premiumGold.opacity(0.55) : Theme.hairline,
-                            lineWidth: isSelected ? 1.5 : 1)
+                    .stroke(isSelected ? Theme.premiumGold.opacity(0.55) : Color.clear,
+                            lineWidth: isSelected ? 1.5 : 0)
             )
         }
         .buttonStyle(.plain)
@@ -344,8 +347,7 @@ struct PaywallView: View {
                 infoLine(icon: "arrow.uturn.backward.circle.fill", title: "Refunds", body: "Refund requests are handled by Apple via reportaproblem.apple.com in accordance with Apple's standard refund policy.")
             }
             .padding(14)
-            .background(Theme.card, in: .rect(cornerRadius: 18))
-            .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.hairline, lineWidth: 1))
+            .glossyCard(cornerRadius: 18, highlightOpacity: 0.26, shadowOpacity: 0.05, shadowRadius: 8)
 
             VStack(spacing: 8) {
                 HStack(spacing: 14) {
