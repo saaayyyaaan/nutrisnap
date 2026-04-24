@@ -136,17 +136,82 @@ struct BottomBar: View {
         }
         .padding(.horizontal, 10)
         .frame(height: 58)
-        .background(
+        .background(glassBackground)
+        .overlay(
+            Capsule()
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(0.9),
+                            Color.white.opacity(0.35),
+                            Color.white.opacity(0.55)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
+        )
+        .overlay(
+            Capsule()
+                .strokeBorder(Color.black.opacity(0.06), lineWidth: 0.5)
+        )
+        .shadow(color: Color.black.opacity(0.12), radius: 20, y: 8)
+        .shadow(color: Color.black.opacity(0.04), radius: 2, y: 1)
+        .fixedSize(horizontal: true, vertical: false)
+    }
+
+    @ViewBuilder
+    private var glassBackground: some View {
+        if #available(iOS 26.0, *) {
             Capsule()
                 .fill(.ultraThinMaterial)
-                .overlay(Capsule().fill(Theme.optionGradient))
+                .glassEffect(.regular, in: .capsule)
                 .overlay(
                     Capsule()
-                        .strokeBorder(Color.black.opacity(0.08), lineWidth: 1)
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    Color.white.opacity(0.35),
+                                    Color.white.opacity(0.08)
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                        .blendMode(.plusLighter)
                 )
-                .shadow(color: Color.black.opacity(0.10), radius: 18, y: 6)
-        )
-        .fixedSize(horizontal: true, vertical: false)
+        } else {
+            Capsule()
+                .fill(.ultraThinMaterial)
+                .overlay(
+                    Capsule()
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    Color.white.opacity(0.55),
+                                    Color.white.opacity(0.18),
+                                    Color.white.opacity(0.35)
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                        .blendMode(.plusLighter)
+                )
+                .overlay(
+                    Capsule()
+                        .fill(
+                            RadialGradient(
+                                colors: [Color.white.opacity(0.45), Color.clear],
+                                center: .init(x: 0.5, y: -0.2),
+                                startRadius: 0,
+                                endRadius: 120
+                            )
+                        )
+                        .blendMode(.plusLighter)
+                )
+        }
     }
 
     @ViewBuilder
