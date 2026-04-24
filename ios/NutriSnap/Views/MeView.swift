@@ -377,29 +377,35 @@ struct MeView: View {
                             .font(AppFont.heading(20, weight: .bold))
                             .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04))
                     }
-                    .shadow(color: Color(red: 1.0, green: 0.78, blue: 0.30).opacity(0.55), radius: 14, y: 4)
+                    .shadow(color: Color(red: 1.0, green: 0.78, blue: 0.30).opacity(0.35), radius: 12, y: 4)
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 6) {
                             Text("Go Premium")
                                 .font(AppFont.body(17, weight: .bold))
-                                .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04))
+                                .foregroundStyle(Theme.ink)
                             Text("PRO")
                                 .font(AppFont.body(9, weight: .heavy))
                                 .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04))
                                 .padding(.horizontal, 6).padding(.vertical, 2)
-                                .background(Color.white.opacity(0.65), in: .capsule)
+                                .background(
+                                    LinearGradient(
+                                        colors: [Color(red: 1.00, green: 0.94, blue: 0.68), Color(red: 0.96, green: 0.76, blue: 0.28)],
+                                        startPoint: .topLeading, endPoint: .bottomTrailing
+                                    ),
+                                    in: .capsule
+                                )
                         }
                         Text(scanStatusText)
                             .font(AppFont.body(13, weight: .medium))
-                            .foregroundStyle(Color(red: 0.38, green: 0.24, blue: 0.04).opacity(0.85))
+                            .foregroundStyle(Theme.inkSoft)
                             .multilineTextAlignment(.leading)
                         HStack(spacing: 6) {
                             Text("Unlock unlimited scans")
                                 .font(AppFont.body(13, weight: .semibold))
-                                .foregroundStyle(Color(red: 0.42, green: 0.26, blue: 0.04))
+                                .foregroundStyle(Theme.ink)
                             Image(systemName: "arrow.right")
                                 .font(AppFont.body(11, weight: .bold))
-                                .foregroundStyle(Color(red: 0.42, green: 0.26, blue: 0.04))
+                                .foregroundStyle(Theme.ink)
                         }
                         .padding(.top, 2)
                     }
@@ -407,28 +413,7 @@ struct MeView: View {
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    LinearGradient(
-                        stops: [
-                            .init(color: Color(red: 1.000, green: 0.985, blue: 0.900), location: 0.0),
-                            .init(color: Color(red: 0.998, green: 0.920, blue: 0.720), location: 0.5),
-                            .init(color: Color(red: 0.985, green: 0.850, blue: 0.540), location: 1.0)
-                        ],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    ),
-                    in: .rect(cornerRadius: 22)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 22)
-                        .stroke(
-                            LinearGradient(
-                                colors: [Color(red: 1.0, green: 0.96, blue: 0.78), Color(red: 0.92, green: 0.72, blue: 0.28)],
-                                startPoint: .topLeading, endPoint: .bottomTrailing
-                            ),
-                            lineWidth: 1.2
-                        )
-                )
-                .shadow(color: Color(red: 1.0, green: 0.80, blue: 0.30).opacity(0.55), radius: 26, y: 8)
+                .glossyCard(cornerRadius: 22, highlightOpacity: 0.30, shadowOpacity: 0.08, shadowRadius: 14)
             }
             .buttonStyle(.plain)
         }
