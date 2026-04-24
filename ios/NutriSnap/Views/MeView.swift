@@ -339,29 +339,9 @@ struct MeView: View {
                     .font(AppFont.body(22, weight: .bold))
                     .foregroundStyle(Color(red: 0.92, green: 0.68, blue: 0.18))
             }
-            .padding(14)
-            .background(
-                LinearGradient(
-                    stops: [
-                        .init(color: Color(red: 1.000, green: 0.985, blue: 0.900), location: 0.0),
-                        .init(color: Color(red: 0.998, green: 0.920, blue: 0.720), location: 0.5),
-                        .init(color: Color(red: 0.985, green: 0.850, blue: 0.540), location: 1.0)
-                    ],
-                    startPoint: .topLeading, endPoint: .bottomTrailing
-                ),
-                in: .rect(cornerRadius: 22)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 22)
-                    .stroke(
-                        LinearGradient(
-                            colors: [Color(red: 1.0, green: 0.96, blue: 0.78), Color(red: 0.92, green: 0.72, blue: 0.28)],
-                            startPoint: .topLeading, endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 1.2
-                    )
-            )
-            .shadow(color: Color(red: 1.0, green: 0.80, blue: 0.30).opacity(0.50), radius: 24, y: 6)
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glossyCard(cornerRadius: 22, gradient: Theme.goldGlossGradient, accent: Theme.goldGlossAccent, highlightOpacity: 0.32, shadowOpacity: 0.10, shadowRadius: 16)
         } else {
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
