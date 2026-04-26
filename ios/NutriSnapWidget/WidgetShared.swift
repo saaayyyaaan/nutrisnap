@@ -79,47 +79,56 @@ nonisolated struct SnapshotProvider: TimelineProvider {
 // MARK: - Theme (mirrors app theme, defined locally so widget compiles standalone)
 
 enum WTheme {
-    static let ink = Color(red: 0.97, green: 0.97, blue: 0.98)
-    static let inkSoft = Color(red: 0.64, green: 0.65, blue: 0.70)
-    static let hairline = Color.white.opacity(0.10)
+    // Text — dark ink on cream/white, matches the in-app theme
+    static let ink = Color(red: 0.09, green: 0.09, blue: 0.12)
+    static let inkSoft = Color(red: 0.42, green: 0.43, blue: 0.48)
+    static let hairline = Color.black.opacity(0.07)
 
+    // Soft cream → white background, matching the app's screen background
     static let bg = LinearGradient(
         stops: [
-            .init(color: Color(red: 0.03, green: 0.03, blue: 0.04), location: 0.00),
-            .init(color: Color(red: 0.08, green: 0.08, blue: 0.10), location: 0.55),
-            .init(color: Color(red: 0.13, green: 0.13, blue: 0.16), location: 1.00)
+            .init(color: Color(red: 1.000, green: 0.998, blue: 0.992), location: 0.00),
+            .init(color: Color(red: 0.985, green: 0.980, blue: 0.970), location: 0.55),
+            .init(color: Color(red: 0.968, green: 0.960, blue: 0.946), location: 1.00)
         ],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
 
+    // Macro tile gradients — soft pastel highlight → richer pastel, matching the macro cards in-app
     static let calorieGradient = LinearGradient(
-        colors: [Color(red: 0.55, green: 0.26, blue: 0.06), Color(red: 0.28, green: 0.11, blue: 0.02)],
+        colors: [Color(red: 1.000, green: 0.948, blue: 0.880), Color(red: 0.998, green: 0.860, blue: 0.700)],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
 
     static let proteinGradient = LinearGradient(
-        colors: [Color(red: 0.56, green: 0.14, blue: 0.24), Color(red: 0.26, green: 0.05, blue: 0.11)],
+        colors: [Color(red: 1.000, green: 0.920, blue: 0.930), Color(red: 0.998, green: 0.820, blue: 0.850)],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
 
     static let carbGradient = LinearGradient(
-        colors: [Color(red: 0.09, green: 0.38, blue: 0.22), Color(red: 0.03, green: 0.18, blue: 0.10)],
+        colors: [Color(red: 0.940, green: 0.985, blue: 0.940), Color(red: 0.830, green: 0.948, blue: 0.855)],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
 
     static let fatGradient = LinearGradient(
-        colors: [Color(red: 0.10, green: 0.26, blue: 0.54), Color(red: 0.04, green: 0.10, blue: 0.28)],
+        colors: [Color(red: 0.930, green: 0.948, blue: 1.000), Color(red: 0.820, green: 0.880, blue: 0.998)],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
 
+    // Streak — warm champagne → amber gold, matching the premium gradient feel
     static let streakGradient = LinearGradient(
-        colors: [Color(red: 0.55, green: 0.30, blue: 0.05), Color(red: 0.22, green: 0.09, blue: 0.02)],
+        stops: [
+            .init(color: Color(red: 1.000, green: 0.985, blue: 0.930), location: 0.00),
+            .init(color: Color(red: 0.985, green: 0.915, blue: 0.740), location: 0.55),
+            .init(color: Color(red: 0.935, green: 0.820, blue: 0.540), location: 1.00)
+        ],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
 
-    static let premiumAmber = Color(red: 1.00, green: 0.75, blue: 0.30)
-    static let calorieOrange = Color(red: 1.00, green: 0.62, blue: 0.25)
-    static let proteinPink = Color(red: 1.00, green: 0.45, blue: 0.58)
-    static let carbGreen = Color(red: 0.40, green: 0.90, blue: 0.58)
-    static let fatBlue = Color(red: 0.45, green: 0.74, blue: 1.00)
+    // Accents — same hues as in-app Theme
+    static let premiumAmber = Color(red: 0.92, green: 0.50, blue: 0.10)
+    static let calorieOrange = Color(red: 0.97, green: 0.48, blue: 0.10)
+    static let proteinPink = Color(red: 0.92, green: 0.28, blue: 0.45)
+    static let carbGreen = Color(red: 0.22, green: 0.62, blue: 0.34)
+    static let fatBlue = Color(red: 0.22, green: 0.50, blue: 0.92)
 }

@@ -885,9 +885,7 @@ struct MeView: View {
     // MARK: App Details
 
     private var appVersion: String {
-        let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
-        let b = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
-        return "\(v) (\(b))"
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
     }
 
     private var termsURL: URL { URL(string: "https://truth-painter-ecf.notion.site/Terms-Of-Service-349216fec84980f1a189da7dc1c4a8bd")! }

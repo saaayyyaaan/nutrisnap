@@ -96,13 +96,13 @@ struct CaloriesWidgetView: View {
                         .foregroundStyle(WTheme.ink)
                 }
                 .padding(.horizontal, 9).padding(.vertical, 4)
-                .background(Color.white.opacity(0.08), in: .capsule)
+                .background(Color.black.opacity(0.05), in: .capsule)
                 .overlay(Capsule().stroke(WTheme.hairline, lineWidth: 0.6))
             }
             Spacer(minLength: 0)
             ZStack {
                 Circle()
-                    .stroke(Color.white.opacity(0.08), lineWidth: 10)
+                    .stroke(Color.black.opacity(0.07), lineWidth: 10)
                 Circle()
                     .trim(from: 0, to: pct)
                     .stroke(
@@ -127,7 +127,7 @@ struct CaloriesWidgetView: View {
     private var ringBar: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.10))
+                Capsule().fill(Color.black.opacity(0.07))
                 Capsule()
                     .fill(LinearGradient(colors: [WTheme.premiumAmber, WTheme.calorieOrange],
                                           startPoint: .leading, endPoint: .trailing))
@@ -202,7 +202,7 @@ struct MacrosWidgetView: View {
                                 color: WTheme.fatBlue, unit: "g")
                 }
                 .padding(12)
-                .background(Color.white.opacity(0.04), in: .rect(cornerRadius: 16))
+                .background(Color.black.opacity(0.035), in: .rect(cornerRadius: 16))
                 .overlay(RoundedRectangle(cornerRadius: 16).stroke(WTheme.hairline, lineWidth: 0.6))
             }
         }
@@ -231,7 +231,7 @@ struct MacrosWidgetView: View {
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.10))
+                    Capsule().fill(Color.black.opacity(0.08))
                     Capsule().fill(color)
                         .frame(width: max(4, geo.size.width * pct))
                 }
@@ -241,7 +241,25 @@ struct MacrosWidgetView: View {
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(bg, in: .rect(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(color.opacity(0.25), lineWidth: 0.8))
+        .overlay(
+            LinearGradient(
+                colors: [Color.white.opacity(0.55), Color.white.opacity(0.0)],
+                startPoint: .top, endPoint: .center
+            )
+            .blendMode(.plusLighter)
+            .clipShape(.rect(cornerRadius: 14))
+            .allowsHitTesting(false)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14)
+                .stroke(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.7), color.opacity(0.28)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.8
+                )
+        )
     }
 
     @ViewBuilder
@@ -254,7 +272,7 @@ struct MacrosWidgetView: View {
                 .frame(width: 58, alignment: .leading)
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.10))
+                    Capsule().fill(Color.black.opacity(0.08))
                     Capsule().fill(color)
                         .frame(width: max(4, geo.size.width * pct))
                 }
@@ -340,12 +358,12 @@ struct QuickLogWidgetView: View {
             HStack(spacing: 6) {
                 ZStack {
                     Circle()
-                        .fill(LinearGradient(colors: [.white, Color(white: 0.82)],
+                        .fill(LinearGradient(colors: [Color(red: 0.14, green: 0.14, blue: 0.16), Color(red: 0.06, green: 0.06, blue: 0.08)],
                                              startPoint: .topLeading, endPoint: .bottomTrailing))
                         .frame(width: 28, height: 28)
                     Image(systemName: "camera.fill")
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(.white)
                 }
                 Text("SNAP")
                     .font(.system(size: 10, weight: .heavy))
@@ -370,7 +388,7 @@ struct QuickLogWidgetView: View {
                     .foregroundStyle(WTheme.ink)
             }
             .padding(.horizontal, 8).padding(.vertical, 4)
-            .background(Color.white.opacity(0.08), in: .capsule)
+            .background(Color.black.opacity(0.05), in: .capsule)
             .overlay(Capsule().stroke(WTheme.hairline, lineWidth: 0.6))
         }
     }
